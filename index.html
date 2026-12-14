@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WSE — Новогоднее IPO Вилли Вонки (Мультиплеер)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 15% 0%, #2c1638 0%, #140b18 55%, #0d0710 100%);
+      color: #f8f4ec;
+      min-height: 100vh;
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 55%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(31, 18, 39, 0.78);
+      border: 1px solid rgba(245, 197, 66, 0.22);
+      backdrop-filter: blur(12px);
+    }
+    .glass-card-strong {
+      background: rgba(24, 14, 31, 0.92);
+      border: 1px solid rgba(245, 197, 66, 0.34);
+    }
+    .math-expr {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .math-frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 5px 2px;
+    }
+    .math-frac .den {
+      padding: 2px 5px 0;
+    }
+    .math-matrix {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    }
+    .math-matrix-bracket {
+      font-size: 2.35rem;
+      line-height: 1;
+      font-weight: 300;
+      color: #fbbf24;
+      user-select: none;
+    }
+    .math-matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(26px, auto));
+      gap: 4px 14px;
+      text-align: center;
+      padding: 0 6px;
+      font-size: 1.2rem;
+    }
+    @keyframes diceRoll {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-16deg) scale(1.12); }
+      50% { transform: rotate(16deg) scale(0.95); }
+      75% { transform: rotate(-10deg) scale(1.08); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .rolling {
+      animation: diceRoll 0.28s linear infinite;
+    }
+    .ticker-bar {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: inline-block;
+      animation: tickerMove 28s linear infinite;
+    }
+    #qrBox img, #qrBox canvas {
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-stone-950">
+
+  <!-- Top Ticker -->
+  <div class="bg-amber-400/10 border-b border-amber-400/20 py-1.5 text-xs font-semibold text-amber-200/90 ticker-bar">
+    <div class="ticker-track">
+      <span class="mx-5">WSE • НОВОГОДНЕЕ IPO ВИЛЛИ ВОНКИ</span>
+      <span class="mx-5 text-emerald-400">КАКАО-РЕКА ▲</span>
+      <span class="mx-5 text-amber-300">ТЕЛЕШОКОЛАД ◆ ВЫСОКИЙ РИСК</span>
+      <span class="mx-5 text-pink-300">ВЕЧНАЯ ЖВАЧКА ● ЭКСПЕРИМЕНТ</span>
+      <span class="mx-5 text-orange-300">БЕЛКИ &amp; ОРЕХИ ● СОРТИРОВКА</span>
+      <span class="mx-5 text-cyan-300">ВЕЧНЫЕ ЛЕДЕНЦЫ ● КЛАССИКА</span>
+      <span class="mx-5">WSE • НОВОГОДНЕЕ IPO ВИЛЛИ ВОНКИ</span>
+      <span class="mx-5 text-emerald-400">КАКАО-РЕКА ▲</span>
+      <span class="mx-5 text-amber-300">ТЕЛЕШОКОЛАД ◆ ВЫСОКИЙ РИСК</span>
+      <span class="mx-5 text-pink-300">ВЕЧНАЯ ЖВАЧКА ● ЭКСПЕРИМЕНТ</span>
+      <span class="mx-5 text-orange-300">БЕЛКИ &amp; ОРЕХИ ● СОРТИРОВКА</span>
+      <span class="mx-5 text-cyan-300">ВЕЧНЫЕ ЛЕДЕНЦЫ ● КЛАССИКА</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#140b18]/90 backdrop-blur-md border-b border-amber-400/20">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 to-amber-600 flex items-center justify-center text-stone-950 font-black text-lg shadow-lg shadow-amber-500/20">
+          W
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight flex items-center gap-2">
+            <span class="gold-text">Wonka Stock Exchange</span>
+            <span id="liveBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              LIVE
+            </span>
+          </h1>
+          <p class="text-[11px] text-amber-200/70">Пикет научки • Мехмат • 5 компаний • 3 раунда</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Mode Switch -->
+        <div class="inline-flex rounded-xl bg-black/40 p-1 border border-amber-400/20">
+          <button id="btnModePlayer" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
+            Сыграть (Игрок)
+          </button>
+          <button id="btnModeHost" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
+            Экран ведущего (ТВ)
+          </button>
+        </div>
+
+        <!-- Firebase Setup Button -->
+        <button id="btnOpenSync" type="button"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 transition flex items-center gap-1.5">
+          <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+          <span id="syncBtnLabel">Онлайн</span>
+        </button>
+
+        <!-- Pack Switch -->
+        <button id="btnTogglePack" type="button" title="Переключить набор задач (для новой очереди)"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-900/60 hover:bg-purple-800/70 border border-purple-400/30 text-purple-100 transition flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span id="packLabel">Пак 1</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="btnToggleSound" type="button" title="Включить или выключить звуки"
+          class="p-2 rounded-xl bg-black/40 hover:bg-black/60 border border-amber-400/20 text-amber-200 transition">
+          <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Rules Modal Trigger -->
+        <button id="btnShowRules" type="button"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-amber-200 transition flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          <span>Правила</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 py-5 pb-16">
+    <div id="toastBox" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- PLAYER MODE -->
+    <section id="viewPlayer" class="space-y-5"></section>
+
+    <!-- HOST / TV MODE -->
+    <section id="viewHost" class="hidden space-y-5"></section>
+  </main>
+
+  <!-- Rules Modal -->
+  <div id="rulesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card-strong rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-amber-400/20 pb-3">
+        <h2 class="text-xl font-extrabold gold-text">Легенда и правила</h2>
+        <button id="btnCloseRules" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-amber-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="bg-amber-400/10 border border-amber-400/25 rounded-xl p-4 text-sm text-amber-100 leading-relaxed">
+        «Вилли Вонка стал зарабатывать настолько много, что провёл новогоднее IPO своих компаний! Теперь его акции доступны каждому, а среди инвесторов Вонка ищет нового финансового директора. В канун Нового года на фабриках творится полный переполох, что приводит к резким скачкам на рынке. Анализируйте данные, рискуйте с умом и докажите, что именно вы достойны управлять капиталом Вонки!»
+      </div>
+      <div class="space-y-2 text-sm text-stone-200">
+        <p><strong class="text-amber-300">Старт:</strong> у каждого <strong>100 ВК</strong> и черновики для вычислений. Ставки делаются суммами, кратными <strong>10 ВК</strong> (остаток 5 ВК лежит в кэше).</p>
+        <p><strong class="text-amber-300">Шаг 1–2:</strong> на экране 5 компаний с формулами от буквы <strong>t</strong> (в 1-м раунде — производная, во 2-м — определитель матрицы, в 3-м — предел). Подставляешь <strong>t = 1, 2, 3</strong> за 2 минуты и смотришь таблицу ниже.</p>
+        <p><strong class="text-amber-300">Шаг 3–4:</strong> делаешь ставки на смартфоне по QR-коду → ведущий кидает кубик d6 (`1–2` → 1, `3–4` → 2, `5–6` → 3) → лутаем прибыль! В каждом раунде <strong>2 победные, 1 нейтральная и 2 убыточные</strong> компании.</p>
+        <p><strong class="text-amber-300">Защита от вылета:</strong> если после 1-го или 2-го раунда осталось 0 ВК, Вонка выдаёт грант <strong>20 ВК</strong>.</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-amber-400/25 text-amber-300 text-left">
+              <th class="py-2 pr-3">Ответ в задаче при t</th>
+              <th class="py-2 pr-3">Что с акциями</th>
+              <th class="py-2 pr-3 text-center">Множитель</th>
+              <th class="py-2 text-right">Со 100 ВК</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            <tr><td class="py-1.5">Меньше 0</td><td class="text-rose-400">Падают</td><td class="text-center font-bold text-rose-400">×0.5</td><td class="text-right">50 ВК</td></tr>
+            <tr><td class="py-1.5">Ровно 0</td><td class="text-slate-300">Стоят на месте</td><td class="text-center font-bold text-slate-200">×1</td><td class="text-right">100 ВК</td></tr>
+            <tr><td class="py-1.5">От 0 до 3</td><td class="text-amber-200">Немного растут</td><td class="text-center font-bold text-amber-300">×1.5</td><td class="text-right">150 ВК</td></tr>
+            <tr><td class="py-1.5">От 4 до 7</td><td class="text-emerald-400">Сильно растут</td><td class="text-center font-bold text-emerald-400">×2</td><td class="text-right">200 ВК</td></tr>
+            <tr><td class="py-1.5">8 и выше</td><td class="text-yellow-300 font-semibold">Джекпот!</td><td class="text-center font-bold text-yellow-300">×3</td><td class="text-right">300 ВК</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Multiplayer Config Modal -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-card-strong rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-amber-400/20 pb-3">
+        <h2 class="text-lg sm:text-xl font-extrabold gold-text flex items-center gap-2">
+          <i data-lucide="wifi" class="w-5 h-5 text-emerald-400"></i>
+          Настройка онлайн-мультиплеера (Firebase)
+        </h2>
+        <button id="btnCloseSync" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-amber-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+        Чтобы телефоны всех 15 гостей синхронизировались с телевизором ведущего в реальном времени, вставь сюда URL бесплатной базы <strong>Firebase Realtime Database</strong> (или пропиши его один раз прямо в коде в константе <code class="text-amber-300">DEFAULT_FIREBASE_URL</code> перед загрузкой на GitHub Pages / Netlify).
+      </p>
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-amber-200">Firebase Realtime Database URL</label>
+        <input id="inputFirebaseUrl" type="url" placeholder="https://your-project-default-rtdb.europe-west1.firebasedatabase.app"
+          class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-amber-400/30 text-sm text-white focus:outline-none focus:border-amber-400" />
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="btnSaveFirebase" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-400 hover:bg-emerald-300 text-stone-950 transition">
+          Сохранить и подключить
+        </button>
+        <button id="btnClearFirebase" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/15 text-stone-200 transition">
+          Отключить (офлайн-режим)
+        </button>
+      </div>
+      <div class="bg-black/40 border border-white/10 rounded-xl p-3.5 text-xs text-stone-300 space-y-1.5">
+        <div class="font-bold text-amber-300">Как получить URL за 2 минуты (бесплатно):</div>
+        <div>1. Зайди на <strong>console.firebase.google.com</strong> → Create project.</div>
+        <div>2. В меню слева: <strong>Build → Realtime Database → Create Database</strong> → выбери <strong>Test mode</strong>.</div>
+        <div>3. Скопируй ссылку сверху (вида <code class="text-amber-200">https://...firebasedatabase.app</code>) и вставь сюда.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ВСТАВЬ СЮДА ССЫЛКУ ИЗ FIREBASE ПЕРЕД ЗАЛИВКОЙ НА GITHUB PAGES / NETLIFY,
+    // ЧТОБЫ ГОСТИ ПО QR-КОДУ ПОДКЛЮЧАЛИСЬ АВТОМАТИЧЕСКИ БЕЗ НАСТРОЙКИ:
+    const DEFAULT_FIREBASE_URL = 'https://wonka-birzha-default-rtdb.europe-west1.firebasedatabase.app/';
+    // Например: 'https://wonka-birzha-default-rtdb.europe-west1.firebasedatabase.app'
+    // =========================================================================
+
+    const COMPANIES = [
+      { id: 'cocoa',  name: 'Какао-Река',     dept: 'Отдел шоколада',       icon: 'coffee',   accent: 'from-amber-700/40 to-amber-950/60 border-amber-500/35' },
+      { id: 'nuts',   name: 'Белки & Орехи',  dept: 'Орешки в шоколаде',    icon: 'nut',      accent: 'from-orange-700/35 to-stone-900/60 border-orange-500/35' },
+      { id: 'gum',    name: 'Вечная Жвачка',  dept: 'Отдел жвачки',         icon: 'sparkles', accent: 'from-pink-700/35 to-purple-950/60 border-pink-500/35' },
+      { id: 'tele',   name: 'Телешоколад',    dept: 'Техно-инновации',      icon: 'tv',       accent: 'from-indigo-700/35 to-slate-950/60 border-indigo-400/35' },
+      { id: 'candy',  name: 'Вечные Леденцы', dept: 'Отдел леденцов',       icon: 'candy',    accent: 'from-cyan-700/35 to-slate-950/60 border-cyan-400/35' },
+    ];
+
+    function frac(num, den) {
+      return `<span class="math-frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    }
+    function mat2(a, b, c, d) {
+      return `<span class="math-matrix"><span class="math-matrix-bracket">(</span><span class="math-matrix-grid"><span>${a}</span><span>${b}</span><span>${c}</span><span>${d}</span></span><span class="math-matrix-bracket">)</span></span>`;
+    }
+
+    // Updated scale per final user rules:
+    // < 0 -> x0.5 | == 0 -> x1 | 0 < x < 4 (0..3) -> x1.5 | 4 <= x < 8 (4..7) -> x2 | >= 8 -> x3
+    function scoreToMult(val) {
+      if (val < 0) return 0.5;
+      if (val === 0) return 1;
+      if (val < 4) return 1.5;
+      if (val < 8) return 2;
+      return 3;
+    }
+
+    // 2 победные + 1 нейтральная + 2 убыточные в каждом раунде, везде буква t
+    const PACKS = [
+      {
+        name: 'Пак 1 (Основной)',
+        rounds: [
+          {
+            id: 1,
+            type: 'deriv',
+            title: 'Раунд 1 • Производные («Тренд рынка»)',
+            subtitle: 'Подставь t = 1, 2, 3 в производную P\'(t) и проверь таблицу множителей!',
+            duration: 120,
+            hasDice: true,
+            items: {
+              cocoa: { expr: 'P(t) = t² + t + 5',         key: 'P\'(t) = 2t + 1',        vals: { 1: 3, 2: 5, 3: 7 },       role: 'Победная (стабильная)' },
+              tele:  { expr: 'P(t) = t³ − 3t² + 2t',      key: 'P\'(t) = 3t² − 6t + 2',  vals: { 1: -1, 2: 2, 3: 11 },     role: 'Победная (джекпот ×3)' },
+              candy: { expr: 'P(t) = 2t − 0.5t² + 6',     key: 'P\'(t) = 2 − t',         vals: { 1: 1, 2: 0, 3: -1 },      role: 'Нейтральная (средн. ×1)' },
+              nuts:  { expr: 'P(t) = −t² + 2t + 10',      key: 'P\'(t) = −2t + 2',       vals: { 1: 0, 2: -2, 3: -4 },     role: 'Убыточная №1' },
+              gum:   { expr: 'P(t) = 2 ln(t) − 2t + 15',  key: `P'(t) = ${frac('2','t')} − 2`, vals: { 1: 0, 2: -1, 3: -1.33 }, role: 'Убыточная №2' },
+            }
+          },
+          {
+            id: 2,
+            type: 'matrix',
+            title: 'Раунд 2 • Матрицы 2×2 («Баланс цеха»)',
+            subtitle: 'Посчитай определитель (ad − bc) при t = 1, 2, 3 и проверь таблицу!',
+            duration: 120,
+            hasDice: true,
+            items: {
+              nuts:  { expr: `A = ${mat2('5','t','1','1')}`, key: 'det A = 5 − t',   vals: { 1: 4, 2: 3, 3: 2 },   role: 'Победная (стабильная)' },
+              tele:  { expr: `A = ${mat2('t','4','1','4')}`, key: 'det A = 4t − 4',  vals: { 1: 0, 2: 4, 3: 8 },   role: 'Победная (джекпот ×3)' },
+              candy: { expr: `A = ${mat2('2','t','1','1')}`, key: 'det A = 2 − t',   vals: { 1: 1, 2: 0, 3: -1 },  role: 'Нейтральная (средн. ×1)' },
+              gum:   { expr: `A = ${mat2('1','t','2','2')}`, key: 'det A = 2 − 2t',  vals: { 1: 0, 2: -2, 3: -4 }, role: 'Убыточная №1' },
+              cocoa: { expr: `A = ${mat2('2','t','4','2')}`, key: 'det A = 4 − 4t',  vals: { 1: 0, 2: -4, 3: -8 }, role: 'Убыточная №2' },
+            }
+          },
+          {
+            id: 3,
+            type: 'limit',
+            title: 'Раунд 3 • Пределы («Финальный рывок»)',
+            subtitle: 'Кубика больше нет! Найди предел aₙ при n → ∞ — ответ сразу является множителем.',
+            duration: 90,
+            hasDice: false,
+            items: {
+              gum:   { expr: `aₙ = (1 + ${frac('1','n')})ⁿ`,         key: 'lim = e ≈ 2.7 → ×2.5', mult: 2.5, role: 'Победная (главный приз)' },
+              cocoa: { expr: `aₙ = ${frac('3n² + 5','2n² + 1')}`,    key: 'lim = 3/2 = 1.5',      mult: 1.5, role: 'Победная (+50%)' },
+              candy: { expr: `aₙ = ${frac('n² + 7','n² + 1')}`,      key: 'lim = 1',              mult: 1,   role: 'Нейтральная (×1)' },
+              tele:  { expr: `aₙ = ${frac('n² + 50','2n² + 1')}`,    key: 'lim = 1/2 = 0.5',      mult: 0.5, role: 'Убыточная (×0.5)' },
+              nuts:  { expr: `aₙ = ${frac('3n + 100','n² + 1')}`,    key: 'lim = 0',              mult: 0,   role: 'Убыточная (обнуление)' },
+            }
+          }
+        ]
+      },
+      {
+        name: 'Пак 2 (Запасной)',
+        rounds: [
+          {
+            id: 1,
+            type: 'deriv',
+            title: 'Раунд 1 • Производные («Тренд рынка»)',
+            subtitle: 'Подставь t = 1, 2, 3 в производную P\'(t) и проверь таблицу множителей!',
+            duration: 120,
+            hasDice: true,
+            items: {
+              gum:   { expr: 'P(t) = t² + t + 9',         key: 'P\'(t) = 2t + 1',        vals: { 1: 3, 2: 5, 3: 7 },       role: 'Победная (стабильная)' },
+              nuts:  { expr: 'P(t) = t³ − 3t² + 2t + 4',  key: 'P\'(t) = 3t² − 6t + 2',  vals: { 1: -1, 2: 2, 3: 11 },     role: 'Победная (джекпот ×3)' },
+              cocoa: { expr: 'P(t) = 2t − 0.5t² + 8',     key: 'P\'(t) = 2 − t',         vals: { 1: 1, 2: 0, 3: -1 },      role: 'Нейтральная (средн. ×1)' },
+              tele:  { expr: 'P(t) = −t² + 2t + 12',      key: 'P\'(t) = −2t + 2',       vals: { 1: 0, 2: -2, 3: -4 },     role: 'Убыточная №1' },
+              candy: { expr: 'P(t) = 4 ln(t) − 4t + 20',  key: `P'(t) = ${frac('4','t')} − 4`, vals: { 1: 0, 2: -2, 3: -2.67 }, role: 'Убыточная №2' },
+            }
+          },
+          {
+            id: 2,
+            type: 'matrix',
+            title: 'Раунд 2 • Матрицы 2×2 («Баланс цеха»)',
+            subtitle: 'Посчитай определитель (ad − bc) при t = 1, 2, 3 и проверь таблицу!',
+            duration: 120,
+            hasDice: true,
+            items: {
+              candy: { expr: `A = ${mat2('6','t','1','1')}`, key: 'det A = 6 − t',   vals: { 1: 5, 2: 4, 3: 3 },   role: 'Победная (стабильная)' },
+              gum:   { expr: `A = ${mat2('t','2','2','4')}`, key: 'det A = 4t − 4',  vals: { 1: 0, 2: 4, 3: 8 },   role: 'Победная (джекпот ×3)' },
+              tele:  { expr: `A = ${mat2('2','1','t','1')}`, key: 'det A = 2 − t',   vals: { 1: 1, 2: 0, 3: -1 },  role: 'Нейтральная (средн. ×1)' },
+              cocoa: { expr: `A = ${mat2('1','t','2','2')}`, key: 'det A = 2 − 2t',  vals: { 1: 0, 2: -2, 3: -4 }, role: 'Убыточная №1' },
+              nuts:  { expr: `A = ${mat2('1','t','3','3')}`, key: 'det A = 3 − 3t',  vals: { 1: 0, 2: -3, 3: -6 }, role: 'Убыточная №2' },
+            }
+          },
+          {
+            id: 3,
+            type: 'limit',
+            title: 'Раунд 3 • Пределы («Финальный рывок»)',
+            subtitle: 'Кубика больше нет! Найди предел aₙ при n → ∞ — ответ сразу является множителем.',
+            duration: 90,
+            hasDice: false,
+            items: {
+              tele:  { expr: `aₙ = ${frac('5n² + 2','2n² − 1')}`,    key: 'lim = 5/2 = 2.5',  mult: 2.5, role: 'Победная (главный приз)' },
+              candy: { expr: `aₙ = ${frac('4n² + 1','2n² + 3')}`,    key: 'lim = 4/2 = 2',    mult: 2,   role: 'Победная (×2)' },
+              nuts:  { expr: `aₙ = ${frac('2n² + 9','2n² + 1')}`,    key: 'lim = 1',          mult: 1,   role: 'Нейтральная (×1)' },
+              cocoa: { expr: `aₙ = ${frac('n² + 80','2n² + 5')}`,    key: 'lim = 1/2 = 0.5',  mult: 0.5, role: 'Убыточная (×0.5)' },
+              gum:   { expr: `aₙ = ${frac('5 sin(n)','n')}`,         key: 'lim = 0',          mult: 0,   role: 'Убыточная (обнуление)' },
+            }
+          }
+        ]
+      }
+    ];
+
+    // ====================== AUDIO ENGINE ======================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playTone(freq, duration = 0.12, type = 'sine', gainVal = 0.08) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playDiceTick() { playTone(280 + Math.random() * 240, 0.045, 'triangle', 0.06); }
+    function playWinChime() {
+      playTone(523.25, 0.14, 'triangle', 0.09);
+      setTimeout(() => playTone(659.25, 0.14, 'triangle', 0.09), 90);
+      setTimeout(() => playTone(783.99, 0.24, 'triangle', 0.1), 180);
+    }
+    function playCrashSound() {
+      playTone(220, 0.2, 'sawtooth', 0.06);
+      setTimeout(() => playTone(145, 0.3, 'sawtooth', 0.06), 130);
+    }
+
+    // ====================== FIREBASE REST HELPER ======================
+    function loadSavedFirebaseUrl() {
+      let saved = '';
+      try { saved = localStorage.getItem('wse_firebase_url') || ''; } catch (e) {}
+      const raw = (saved || DEFAULT_FIREBASE_URL || '').trim().replace(/\/+$/, '');
+      return raw.startsWith('https://') ? raw : '';
+    }
+
+    function saveFirebaseUrl(url) {
+      const clean = (url || '').trim().replace(/\/+$/, '');
+      try {
+        if (clean) localStorage.setItem('wse_firebase_url', clean);
+        else localStorage.removeItem('wse_firebase_url');
+      } catch (e) {}
+      state.firebaseUrl = clean;
+      updateSyncUI();
+    }
+
+    async function fbGet(path) {
+      if (!state.firebaseUrl) return null;
+      const res = await fetch(`${state.firebaseUrl}/${path}.json`);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    async function fbPut(path, data) {
+      if (!state.firebaseUrl) return null;
+      const res = await fetch(`${state.firebaseUrl}/${path}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    async function fbPatch(path, data) {
+      if (!state.firebaseUrl) return null;
+      const res = await fetch(`${state.firebaseUrl}/${path}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    function genRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    function genPlayerId() {
+      return 'p_' + Math.random().toString(36).slice(2, 9);
+    }
+
+    // ====================== GLOBAL STATE ======================
+    const state = {
+      mode: 'player', // 'player' | 'host'
+      packIdx: 0,
+      firebaseUrl: loadSavedFirebaseUrl(),
+      // Solo / Online Player state
+      player: {
+        // Online room link
+        roomCode: '',
+        playerId: genPlayerId(),
+        playerName: '',
+        joinedOnline: false,
+        roomSnapshot: null, // synced from Firebase
+        settledRounds: {},  // { '0': true, ... }
+        betsLocked: false,
+        // Solo / shared gameplay state
+        roundIdx: 0,
+        phase: 'betting', // 'betting' | 'rolling' | 'result' | 'finished'
+        capital: 100,
+        bets: { cocoa: 0, nuts: 0, gum: 0, tele: 0, candy: 0 },
+        diceFace: null,
+        paramVal: null,
+        roundResults: [],
+        hitMineCount: 0,
+        maxMultHit: 0,
+        timerSec: 120,
+        timerRunning: false,
+        limitTwo: false, // false = можно ставить в любые из 5; true = макс 2
+      },
+      // Host / TV state
+      host: {
+        roomCode: '',
+        isOnlineRoom: false,
+        limitTwo: false,
+        screen: 'intro', // 'intro' | 'r1' | 'r2' | 'r3' | 'board'
+        phase: 'lobby',  // 'lobby' | 'betting' | 'result' | 'finished'
+        timerSec: 120,
+        timerRunning: false,
+        diceFace: null,
+        paramVal: null,
+        isRolling: false,
+        revealAnswers: false,
+        onlinePlayers: {}, // { pid: { name, capital, betsSubmittedRound, bets, hitMineCount, maxMultHit } }
+        manualBoard: [
+          { id: 1, name: 'Пример: Вася', score: 340, note: 'Поймал ×3' },
+          { id: 2, name: 'Пример: Аня',  score: 260, note: 'Без обвалов' },
+        ],
+        nextLeaderId: 3,
+      }
+    };
+
+    let timerInterval = null;
+    let pollInterval = null;
+
+    function clearTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    }
+    function clearPoll() {
+      if (pollInterval) { clearInterval(pollInterval); pollInterval = null; }
+    }
+
+    function showToast(msg, tone = 'amber') {
+      const box = document.getElementById('toastBox');
+      const colors = {
+        amber: 'bg-amber-950/95 border-amber-400/50 text-amber-100',
+        green: 'bg-emerald-950/95 border-emerald-400/50 text-emerald-100',
+        red:   'bg-rose-950/95 border-rose-400/50 text-rose-100',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold shadow-xl transition-all ${colors[tone] || colors.amber}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 250);
+      }, 2800);
+    }
+
+    function formatTime(sec) {
+      const s0 = Math.max(0, sec);
+      const m = Math.floor(s0 / 60);
+      const s = s0 % 60;
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function multBadgeClass(m) {
+      if (m >= 3) return 'bg-yellow-400/20 text-yellow-300 border-yellow-400/50';
+      if (m >= 2) return 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50';
+      if (m > 1)  return 'bg-amber-400/15 text-amber-200 border-amber-400/40';
+      if (m === 1) return 'bg-slate-500/20 text-slate-200 border-slate-400/40';
+      if (m > 0)  return 'bg-rose-500/20 text-rose-300 border-rose-400/50';
+      return 'bg-red-600/25 text-red-400 border-red-500/60';
+    }
+
+    function getCurrentPack() { return PACKS[state.packIdx]; }
+    function getRoundMult(round, compId, paramVal) {
+      const item = round.items[compId];
+      if (!round.hasDice) return item.mult;
+      return scoreToMult(item.vals[paramVal]);
+    }
+    function getPlayerBetSum() { return Object.values(state.player.bets).reduce((a, b) => a + b, 0); }
+    function getPlayerSelectedCount() { return Object.values(state.player.bets).filter(v => v > 0).length; }
+
+    function updateSyncUI() {
+      const badge = document.getElementById('liveBadge');
+      const label = document.getElementById('syncBtnLabel');
+      if (state.firebaseUrl) {
+        badge.classList.remove('hidden');
+        label.textContent = 'Firebase ОК';
+      } else {
+        badge.classList.add('hidden');
+        label.textContent = 'Онлайн';
+      }
+    }
+
+    // ====================== SCALE BAR ======================
+    function renderScaleBar(compact = false) {
+      return `
+        <div class="glass-card rounded-2xl p-3 sm:p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+              <i data-lucide="gauge" class="w-4 h-4"></i>
+              Таблица множителей (Раунд 1 и 2)
+            </span>
+            <span class="text-[11px] text-amber-200/70">Кубик d6: 1–2 → <strong>t=1</strong> · 3–4 → <strong>t=2</strong> · 5–6 → <strong>t=3</strong></span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center ${compact ? 'text-xs' : 'text-xs sm:text-sm'}">
+            <div class="rounded-xl p-2 bg-rose-500/10 border border-rose-500/30">
+              <div class="text-stone-300 text-[11px]">Меньше 0</div>
+              <div class="font-black text-rose-400 text-base">×0.5</div>
+            </div>
+            <div class="rounded-xl p-2 bg-slate-500/15 border border-slate-400/35">
+              <div class="text-stone-300 text-[11px]">Ровно 0</div>
+              <div class="font-black text-slate-200 text-base">×1</div>
+            </div>
+            <div class="rounded-xl p-2 bg-amber-400/10 border border-amber-400/30">
+              <div class="text-stone-300 text-[11px]">От 0 до 3</div>
+              <div class="font-black text-amber-300 text-base">×1.5</div>
+            </div>
+            <div class="rounded-xl p-2 bg-emerald-500/10 border border-emerald-400/35">
+              <div class="text-stone-300 text-[11px]">От 4 до 7</div>
+              <div class="font-black text-emerald-400 text-base">×2</div>
+            </div>
+            <div class="rounded-xl p-2 bg-yellow-400/15 border border-yellow-300/45 col-span-2 sm:col-span-1">
+              <div class="text-stone-200 text-[11px]">8 и выше</div>
+              <div class="font-black text-yellow-300 text-base">×3</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ====================== ONLINE SYNC: HOST ======================
+    async function hostCreateRoom() {
+      if (!state.firebaseUrl) {
+        openSyncModal();
+        showToast('Сначала вставь URL своей Firebase-базы!', 'amber');
+        return;
+      }
+      const code = genRoomCode();
+      const h = state.host;
+      h.roomCode = code;
+      h.isOnlineRoom = true;
+      h.screen = 'intro';
+      h.phase = 'lobby';
+      h.diceFace = null;
+      h.paramVal = null;
+      h.revealAnswers = false;
+      h.onlinePlayers = {};
+      try {
+        await fbPut(`rooms/${code}`, {
+          code,
+          packIdx: state.packIdx,
+          limitTwo: h.limitTwo,
+          screen: 'intro',
+          roundIdx: 0,
+          phase: 'lobby',
+          diceFace: null,
+          paramVal: null,
+          revealAnswers: false,
+          createdAt: Date.now(),
+        });
+        showToast(`Комната ${code} создана! Покажи QR-код гостям.`, 'green');
+        startHostPolling();
+        renderHost();
+      } catch (e) {
+        h.isOnlineRoom = false;
+        showToast('Не удалось подключиться к Firebase. Проверь URL и Test mode.', 'red');
+      }
+    }
+
+    async function hostPushState() {
+      const h = state.host;
+      if (!h.isOnlineRoom || !h.roomCode || !state.firebaseUrl) return;
+      const roundIdx = h.screen === 'r1' ? 0 : h.screen === 'r2' ? 1 : h.screen === 'r3' ? 2 : 0;
+      const phase = h.screen === 'intro' ? 'lobby' : h.screen === 'board' ? 'finished' : (h.revealAnswers ? 'result' : 'betting');
+      try {
+        await fbPatch(`rooms/${h.roomCode}`, {
+          packIdx: state.packIdx,
+          limitTwo: h.limitTwo,
+          screen: h.screen,
+          roundIdx,
+          phase,
+          diceFace: h.diceFace,
+          paramVal: h.paramVal,
+          revealAnswers: h.revealAnswers,
+        });
+      } catch (e) {}
+    }
+
+    function startHostPolling() {
+      clearPoll();
+      pollInterval = setInterval(async () => {
+        const h = state.host;
+        if (state.mode !== 'host' || !h.isOnlineRoom || !h.roomCode) { clearPoll(); return; }
+        try {
+          const players = await fbGet(`rooms/${h.roomCode}/players`);
+          const prevCount = Object.keys(h.onlinePlayers || {}).length;
+          h.onlinePlayers = players || {};
+          const newCount = Object.keys(h.onlinePlayers).length;
+          if (newCount > prevCount) playTone(580, 0.08, 'sine', 0.05);
+          // Update live counters without killing timer/animations
+          updateHostLiveBadges();
+          if (h.screen === 'board' || h.screen === 'intro') renderHost();
+        } catch (e) {}
+      }, 1800);
+    }
+
+    function updateHostLiveBadges() {
+      const h = state.host;
+      const list = Object.values(h.onlinePlayers || {});
+      const elCount = document.getElementById('hostOnlineCount');
+      if (elCount) elCount.textContent = list.length;
+      const roundIdx = h.screen === 'r1' ? 0 : h.screen === 'r2' ? 1 : h.screen === 'r3' ? 2 : -1;
+      const elReady = document.getElementById('hostReadyCount');
+      if (elReady && roundIdx >= 0) {
+        const ready = list.filter(pl => pl.betsSubmittedRound === roundIdx).length;
+        elReady.textContent = `${ready}/${list.length}`;
+      }
+    }
+
+    // ====================== ONLINE SYNC: PLAYER ======================
+    async function playerJoinRoom(codeInput, nameInput) {
+      if (!state.firebaseUrl) {
+        openSyncModal();
+        showToast('Для онлайн-комнаты нужен Firebase URL!', 'amber');
+        return;
+      }
+      const code = codeInput.trim().toUpperCase();
+      const name = nameInput.trim();
+      if (!code || !name) {
+        showToast('Введи код комнаты и своё имя!', 'red');
+        return;
+      }
+      try {
+        const room = await fbGet(`rooms/${code}`);
+        if (!room) {
+          showToast(`Комната ${code} не найдена! Проверь код у ведущего.`, 'red');
+          return;
+        }
+        const p = state.player;
+        p.roomCode = code;
+        p.playerName = name;
+        p.joinedOnline = true;
+        p.capital = 100;
+        p.bets = { cocoa: 0, nuts: 0, gum: 0, tele: 0, candy: 0 };
+        p.betsLocked = false;
+        p.settledRounds = {};
+        p.roundResults = [];
+        p.hitMineCount = 0;
+        p.maxMultHit = 0;
+        p.roomSnapshot = room;
+        state.packIdx = room.packIdx || 0;
+        p.limitTwo = !!room.limitTwo;
+        updatePackButton();
+
+        await fbPut(`rooms/${code}/players/${p.playerId}`, {
+          name,
+          capital: 100,
+          betsSubmittedRound: -1,
+          hitMineCount: 0,
+          maxMultHit: 0,
+          joinedAt: Date.now(),
+        });
+
+        playWinChime();
+        showToast(`Ты в комнате ${code}! Ждём старт ведущего.`, 'green');
+        startPlayerPolling();
+        renderPlayer();
+      } catch (e) {
+        showToast('Ошибка подключения к комнате. Проверь интернет.', 'red');
+      }
+    }
+
+    function startPlayerPolling() {
+      clearPoll();
+      pollInterval = setInterval(async () => {
+        const p = state.player;
+        if (state.mode !== 'player' || !p.joinedOnline || !p.roomCode) { clearPoll(); return; }
+        try {
+          const room = await fbGet(`rooms/${p.roomCode}`);
+          if (!room) return;
+          const prevScreen = p.roomSnapshot ? p.roomSnapshot.screen : null;
+          const prevReveal = p.roomSnapshot ? p.roomSnapshot.revealAnswers : false;
+          p.roomSnapshot = room;
+          state.packIdx = room.packIdx || 0;
+          p.limitTwo = !!room.limitTwo;
+
+          // Changed to a new round -> reset bets for new round
+          if (room.screen !== prevScreen && (room.screen === 'r1' || room.screen === 'r2' || room.screen === 'r3')) {
+            p.roundIdx = room.roundIdx;
+            p.bets = { cocoa: 0, nuts: 0, gum: 0, tele: 0, candy: 0 };
+            p.betsLocked = false;
+            playTone(520, 0.1, 'triangle', 0.06);
+          }
+
+          // Host revealed results -> settle this round once!
+          if (room.revealAnswers && !prevReveal && (room.screen === 'r1' || room.screen === 'r2' || room.screen === 'r3')) {
+            const rKey = String(room.roundIdx);
+            if (!p.settledRounds[rKey]) {
+              p.settledRounds[rKey] = true;
+              settleOnlinePlayerRound(room);
+            }
+          }
+
+          if (room.screen === 'board' && prevScreen !== 'board' && p.capital >= 200 && typeof confetti === 'function') {
+            confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+          }
+
+          renderPlayer();
+        } catch (e) {}
+      }, 1500);
+    }
+
+    async function settleOnlinePlayerRound(room) {
+      const p = state.player;
+      const round = getCurrentPack().rounds[room.roundIdx];
+      const startCap = p.capital;
+      const betSum = getPlayerBetSum();
+      const cashLeft = startCap - betSum;
+      const mults = {};
+      let returnedTotal = cashLeft;
+
+      COMPANIES.forEach(c => {
+        const m = getRoundMult(round, c.id, room.paramVal);
+        mults[c.id] = m;
+        if (p.bets[c.id] > 0) {
+          returnedTotal += Math.round(p.bets[c.id] * m);
+          if (m <= 0.5) p.hitMineCount++;
+          if (m > p.maxMultHit) p.maxMultHit = m;
+        }
+      });
+
+      let grantGiven = false;
+      if (returnedTotal === 0 && room.roundIdx < 2) {
+        returnedTotal = 20;
+        grantGiven = true;
+      }
+
+      p.capital = returnedTotal;
+      p.betsLocked = true;
+      p.roundResults.push({
+        roundId: round.id,
+        diceFace: room.diceFace,
+        paramVal: room.paramVal,
+        bets: { ...p.bets },
+        mults,
+        startCap,
+        endCap: returnedTotal,
+        grantGiven,
+      });
+
+      if (returnedTotal > startCap) playWinChime();
+      else if (returnedTotal < startCap) playCrashSound();
+
+      try {
+        await fbPatch(`rooms/${p.roomCode}/players/${p.playerId}`, {
+          capital: p.capital,
+          hitMineCount: p.hitMineCount,
+          maxMultHit: p.maxMultHit,
+          betsSubmittedRound: room.roundIdx,
+        });
+      } catch (e) {}
+    }
+
+    async function playerLockOnlineBets() {
+      const p = state.player;
+      if (!p.joinedOnline || !p.roomSnapshot) return;
+      p.betsLocked = true;
+      playTone(640, 0.1, 'triangle', 0.07);
+      showToast('Ставки отправлены ведущему! Ждём бросок кубика.', 'green');
+      try {
+        await fbPatch(`rooms/${p.roomCode}/players/${p.playerId}`, {
+          betsSubmittedRound: p.roomSnapshot.roundIdx,
+          capital: p.capital,
+        });
+      } catch (e) {}
+      renderPlayer();
+    }
+
+    // ====================== RENDER: PLAYER MODE ======================
+    function renderPlayer() {
+      const container = document.getElementById('viewPlayer');
+      const p = state.player;
+
+      // If connected to an ONLINE room -> render synced phone client
+      if (p.joinedOnline && p.roomSnapshot) {
+        renderOnlinePlayer(container);
+        return;
+      }
+
+      // Otherwise render Join Room banner + Solo Simulator
+      if (p.phase === 'finished') {
+        renderPlayerFinished(container);
+        return;
+      }
+
+      const pack = getCurrentPack();
+      const round = pack.rounds[p.roundIdx];
+      const betSum = getPlayerBetSum();
+      const selectedCount = getPlayerSelectedCount();
+      const cashLeft = p.capital - betSum;
+      const lastRes = p.phase === 'result' ? p.roundResults[p.roundResults.length - 1] : null;
+
+      container.innerHTML = `
+        <!-- Quick Join Online Room Bar -->
+        <div class="glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 border-emerald-400/25">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
+              <i data-lucide="smartphone" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-white">Подключиться к комнате ведущего (онлайн)</div>
+              <div class="text-[11px] text-stone-300">Введи 4-значный код с телевизора — или просто тестируй игру ниже в соло-режиме.</div>
+            </div>
+          </div>
+          <form id="joinRoomForm" class="flex flex-wrap items-center gap-2">
+            <input id="joinCode" type="text" maxlength="6" placeholder="Код (W7K2)" value="${p.roomCode}"
+              class="w-28 px-3 py-2 rounded-xl bg-black/45 border border-white/15 text-xs sm:text-sm font-bold uppercase text-amber-200 focus:outline-none focus:border-emerald-400" />
+            <input id="joinName" type="text" maxlength="20" placeholder="Твоё имя" value="${p.playerName}"
+              class="w-36 px-3 py-2 rounded-xl bg-black/45 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-400" />
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-400 hover:bg-emerald-300 text-stone-950 transition">
+              Войти
+            </button>
+          </form>
+        </div>
+
+        <!-- Top Status Bar -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-amber-200/70 font-semibold">Текущий капитал</div>
+              <div class="text-2xl font-black gold-text">${p.capital} ВК</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-400/15 flex items-center justify-center text-amber-300">
+              <i data-lucide="coins" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-amber-200/70 font-semibold">В кэше (сейф)</div>
+              <div class="text-2xl font-black text-stone-100">${cashLeft} ВК</div>
+            </div>
+            <div class="text-right text-[11px] text-amber-200/70">
+              <div>Ставок: <strong class="text-amber-300">${betSum}</strong></div>
+              <div>Компаний: <strong>${selectedCount}${p.limitTwo ? '/2' : '/5'}</strong></div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-amber-200/70 font-semibold">Соло-тест</div>
+              <div class="text-xl font-extrabold text-white">Раунд ${p.roundIdx + 1} из 3</div>
+            </div>
+            <div class="flex gap-1.5">
+              ${[0,1,2].map(i => `<span class="w-3 h-3 rounded-full ${i < p.roundIdx ? 'bg-emerald-400' : i === p.roundIdx ? 'bg-amber-400 ring-4 ring-amber-400/25' : 'bg-white/15'}"></span>`).join('')}
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-amber-200/70 font-semibold">Таймер</div>
+              <div id="playerTimerDisplay" class="text-2xl font-black font-mono ${p.timerSec <= 15 ? 'text-rose-400' : 'text-amber-200'}">${formatTime(p.timerSec)}</div>
+            </div>
+            <button id="btnPlayerTimerToggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-xs font-bold text-amber-200">
+              ${p.timerRunning ? 'Пауза' : 'Старт'}
+            </button>
+          </div>
+        </div>
+
+        <!-- Round Banner -->
+        <div class="glass-card-strong rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 mb-1.5">
+              ${round.hasDice ? 'С броском кубика d6' : 'Финал без кубика'}
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white">${round.title}</h2>
+            <p class="text-xs sm:text-sm text-stone-300 mt-1">${round.subtitle}</p>
+          </div>
+          ${p.phase === 'betting' ? `
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="btnClearBets" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/15 text-stone-200 transition">
+                Сбросить
+              </button>
+              <button id="btnResetPlayer" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 transition">
+                Заново
+              </button>
+            </div>
+          ` : ''}
+        </div>
+
+        ${round.hasDice ? renderScaleBar(true) : ''}
+
+        <!-- Companies Grid -->
+        ${renderPlayerCompaniesGrid(round, p.phase === 'betting', p.phase === 'result' ? lastRes : null)}
+
+        <!-- Action Footer -->
+        <div class="glass-card-strong rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          ${p.phase === 'betting' ? `
+            <div class="text-xs sm:text-sm text-stone-300">
+              ${selectedCount === 0
+                ? 'Выбери компании выше (шаг 10 ВК) или оставь всё в кэше.'
+                : `Выбрано компаний: <strong class="text-amber-300">${selectedCount}</strong> · В деле: <strong class="text-amber-300">${betSum} ВК</strong> · В кэше: <strong>${cashLeft} ВК</strong>`
+              }
+            </div>
+            <button id="btnCommitRound" type="button"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl font-extrabold text-sm sm:text-base bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-stone-950 shadow-lg shadow-amber-500/25 transition flex items-center justify-center gap-2">
+              <i data-lucide="${round.hasDice ? 'dices' : 'rocket'}" class="w-5 h-5"></i>
+              <span>${round.hasDice ? 'Закрыть ставки и бросить кубик!' : 'Зафиксировать и открыть пределы!'}</span>
+            </button>
+          ` : p.phase === 'rolling' ? `
+            <div class="w-full flex flex-col items-center justify-center py-3 gap-3">
+              <div id="playerDiceAnim" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-stone-950 font-black text-3xl flex items-center justify-center shadow-xl rolling">
+                ?
+              </div>
+              <div class="text-sm font-bold text-amber-200">Кубик летит... определяем t!</div>
+            </div>
+          ` : `
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${round.hasDice ? 'from-amber-300 to-amber-500' : 'from-emerald-400 to-teal-500'} text-stone-950 font-black text-2xl flex items-center justify-center shadow-lg shrink-0">
+                ${round.hasDice ? lastRes.diceFace : 'lim'}
+              </div>
+              <div>
+                <div class="text-sm sm:text-base font-extrabold text-white">
+                  ${round.hasDice ? `Выпало ${lastRes.diceFace} → сработало t = ${lastRes.paramVal}!` : 'Финальные пределы раскрыты!'}
+                </div>
+                <div class="text-xs sm:text-sm text-amber-200 mt-0.5">
+                  Баланс: <strong>${lastRes.startCap} ВК</strong> → <strong class="text-lg text-amber-300">${lastRes.endCap} ВК</strong>
+                  ${lastRes.grantGiven ? ' <span class="text-emerald-300 font-bold">(+20 ВК грант Вонки!)</span>' : ''}
+                </div>
+              </div>
+            </div>
+            <button id="btnNextRound" type="button"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl font-extrabold text-sm sm:text-base bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-stone-950 shadow-lg transition flex items-center justify-center gap-2">
+              <span>${p.roundIdx < 2 ? 'Перейти к Раунду ' + (p.roundIdx + 2) : 'Показать итоги IPO'}</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+          `}
+        </div>
+      `;
+
+      lucide.createIcons();
+      bindPlayerEvents();
+    }
+
+    function renderOnlinePlayer(container) {
+      const p = state.player;
+      const room = p.roomSnapshot;
+      const pack = getCurrentPack();
+
+      if (room.screen === 'board') {
+        renderPlayerFinished(container, true);
+        return;
+      }
+
+      const topBar = `
+        <div class="glass-card-strong rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 border-emerald-400/40">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black text-xs">
+              КОМНАТА ${p.roomCode}
+            </span>
+            <div>
+              <div class="text-sm font-extrabold text-white">${p.playerName}</div>
+              <div class="text-xs text-amber-300 font-bold">Капитал: ${p.capital} ВК</div>
+            </div>
+          </div>
+          <button id="btnLeaveOnline" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200">
+            Выйти из комнаты
+          </button>
+        </div>
+      `;
+
+      if (room.screen === 'intro') {
+        container.innerHTML = `
+          ${topBar}
+          <div class="glass-card rounded-3xl p-8 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-amber-300">
+              <i data-lucide="hourglass" class="w-8 h-8"></i>
+            </div>
+            <h2 class="text-2xl font-black gold-text">Ты в игре, ${p.playerName}!</h2>
+            <p class="text-sm text-stone-300 max-w-md mx-auto">
+              Слушай легенду ведущего. Как только на телевизоре откроется <strong>Раунд 1</strong>, на твоём телефоне сразу появятся кнопки ставок!
+            </p>
+            <div class="text-xs text-emerald-300 font-semibold">Синхронизация с телевизором активна ●</div>
+          </div>
+        `;
+        lucide.createIcons();
+        document.getElementById('btnLeaveOnline').addEventListener('click', leaveOnlineRoom);
+        return;
+      }
+
+      const round = pack.rounds[room.roundIdx];
+      const canBet = !room.revealAnswers && !p.betsLocked;
+      const betSum = getPlayerBetSum();
+      const cashLeft = p.capital - betSum;
+      const lastRes = room.revealAnswers ? p.roundResults.find(r => r.roundId === round.id) : null;
+
+      container.innerHTML = `
+        ${topBar}
+        <div class="glass-card-strong rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-white">${round.title}</h2>
+            <p class="text-xs text-stone-300">${round.subtitle}</p>
+          </div>
+          <div class="text-right text-xs">
+            <div class="text-amber-300 font-bold">Ставок: ${betSum} ВК</div>
+            <div class="text-stone-300">В кэше: ${cashLeft} ВК</div>
+          </div>
+        </div>
+
+        ${round.hasDice ? renderScaleBar(true) : ''}
+        ${renderPlayerCompaniesGrid(round, canBet, lastRes)}
+
+        <div class="glass-card-strong rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          ${canBet ? `
+            <div class="text-xs sm:text-sm text-stone-300">
+              Распредели капитал (шаг 10 ВК) и нажми «Подтвердить» до броска кубика на ТВ.
+            </div>
+            <button id="btnLockOnlineBets" type="button"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl font-extrabold text-sm bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-stone-950 shadow-lg">
+              Подтвердить ставки (${betSum} ВК)
+            </button>
+          ` : !room.revealAnswers ? `
+            <div class="w-full text-center py-2 text-sm font-bold text-emerald-300">
+              Ставки зафиксированы (${betSum} ВК)! Смотри на телевизор — ждём бросок кубика ведущего...
+            </div>
+          ` : `
+            <div class="w-full flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-sm font-extrabold text-white">
+                  ${round.hasDice ? `На ТВ выпало ${room.diceFace} → t = ${room.paramVal}!` : 'Финальные пределы открыты!'}
+                </div>
+                <div class="text-xs text-amber-200 mt-0.5">
+                  Твой новый капитал: <strong class="text-lg text-amber-300">${p.capital} ВК</strong>
+                  ${lastRes && lastRes.grantGiven ? ' <span class="text-emerald-300 font-bold">(+20 ВК грант Вонки!)</span>' : ''}
+                </div>
+              </div>
+              <span class="text-xs text-stone-300 font-semibold">Ждём следующий раунд от ведущего...</span>
+            </div>
+          `}
+        </div>
+      `;
+
+      lucide.createIcons();
+      document.getElementById('btnLeaveOnline').addEventListener('click', leaveOnlineRoom);
+      bindPlayerEvents();
+      const btnLock = document.getElementById('btnLockOnlineBets');
+      if (btnLock) btnLock.addEventListener('click', playerLockOnlineBets);
+    }
+
+    function leaveOnlineRoom() {
+      clearPoll();
+      state.player.joinedOnline = false;
+      state.player.roomSnapshot = null;
+      resetPlayerGame();
+      showToast('Ты вышел из онлайн-комнаты', 'amber');
+    }
+
+    function renderPlayerCompaniesGrid(round, canBet, resultObj) {
+      const p = state.player;
+      const betSum = getPlayerBetSum();
+      const cashLeft = p.capital - betSum;
+      const selectedCount = getPlayerSelectedCount();
+
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${COMPANIES.map(comp => {
+            const item = round.items[comp.id];
+            const bet = p.bets[comp.id];
+            const isSelected = bet > 0;
+            const lockedOut = p.limitTwo && !isSelected && selectedCount >= 2;
+            const canAdd = canBet && !lockedOut && cashLeft >= 10;
+            const canSub = canBet && bet >= 10;
+
+            let resultBadge = '';
+            let profitLine = '';
+            if (resultObj) {
+              const m = resultObj.mults[comp.id];
+              const rawVal = round.hasDice ? item.vals[resultObj.paramVal] : null;
+              resultBadge = `
+                <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+                  <span class="text-stone-300">${round.hasDice ? `Значение: <strong class="text-white">${rawVal}</strong>` : item.key}</span>
+                  <span class="px-2 py-0.5 rounded-lg border font-black ${multBadgeClass(m)}">×${m}</span>
+                </div>
+              `;
+              if (bet > 0) {
+                const returned = Math.round(bet * m);
+                const diff = returned - bet;
+                profitLine = `
+                  <div class="mt-2 rounded-lg px-2.5 py-1.5 text-xs font-bold flex justify-between ${diff >= 0 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">
+                    <span>Ставка ${bet} ВК → ${returned} ВК</span>
+                    <span>${diff >= 0 ? '+' : ''}${diff} ВК</span>
+                  </div>
+                `;
+              }
+            }
+
+            return `
+              <div class="rounded-2xl p-4 bg-gradient-to-br ${comp.accent} border flex flex-col justify-between transition ${isSelected ? 'ring-2 ring-amber-400 shadow-lg shadow-amber-500/15' : ''} ${lockedOut && canBet ? 'opacity-60' : ''}">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-xl bg-black/35 border border-white/15 flex items-center justify-center text-amber-300">
+                        <i data-lucide="${comp.icon}" class="w-4 h-4"></i>
+                      </div>
+                      <div>
+                        <h3 class="font-extrabold text-white text-sm sm:text-base leading-tight">${comp.name}</h3>
+                        <p class="text-[11px] text-stone-300/80">${comp.dept}</p>
+                      </div>
+                    </div>
+                    ${isSelected ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 font-black text-xs">${bet} ВК</span>` : ''}
+                  </div>
+
+                  <div class="bg-black/45 border border-white/10 rounded-xl px-3 py-3.5 text-center math-expr text-lg sm:text-xl text-amber-100 font-medium min-h-[78px] flex items-center justify-center">
+                    ${item.expr}
+                  </div>
+                  ${resultBadge}
+                  ${profitLine}
+                </div>
+
+                ${canBet ? `
+                  <div class="mt-3.5 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                    <button type="button" data-action="sub" data-comp="${comp.id}" ${!canSub ? 'disabled' : ''}
+                      class="w-10 h-9 rounded-xl font-black text-base bg-black/40 hover:bg-black/60 disabled:opacity-30 border border-white/15 text-white transition">
+                      −10
+                    </button>
+                    <div class="text-center flex-1">
+                      <div class="text-[10px] uppercase tracking-wider text-stone-400">Ставка</div>
+                      <div class="font-extrabold text-sm text-amber-200">${bet} ВК</div>
+                    </div>
+                    <button type="button" data-action="add" data-comp="${comp.id}" ${!canAdd ? 'disabled' : ''}
+                      class="w-10 h-9 rounded-xl font-black text-base bg-amber-400/20 hover:bg-amber-400/35 disabled:opacity-30 border border-amber-400/40 text-amber-200 transition">
+                      +10
+                    </button>
+                    <button type="button" data-action="all" data-comp="${comp.id}" ${!canAdd ? 'disabled' : ''}
+                      class="px-2.5 h-9 rounded-xl font-bold text-xs bg-amber-400 hover:bg-amber-300 disabled:opacity-30 text-stone-950 transition">
+                      Всё
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderPlayerFinished(container, isOnline = false) {
+      const p = state.player;
+      const pack = getCurrentPack();
+      const profit = p.capital - 100;
+
+      let title = 'Стажёр фабрики';
+      let badge = 'Попробуй пересчитать формулы!';
+      if (p.capital >= 450) { title = 'Финансовый директор Вонки'; badge = 'Абсолютный топ Уолл-стрит!'; }
+      else if (p.capital >= 250) { title = 'Главный аналитик фабрики'; badge = 'Мощный и грамотный портфель!'; }
+      else if (p.capital >= 120) { title = 'Уверенный инвестор'; badge = 'Вышел в стабильный плюс!'; }
+
+      container.innerHTML = `
+        <div class="glass-card-strong rounded-3xl p-6 sm:p-8 text-center space-y-5">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+            <i data-lucide="trophy" class="w-4 h-4"></i>
+            Торги WSE закрыты ${isOnline ? `• Комната ${p.roomCode}` : ''}
+          </div>
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-black gold-text">${p.capital} Вонка-коинов</h2>
+            <p class="text-sm font-bold mt-1 ${profit >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+              Итоговая прибыль: ${profit >= 0 ? '+' : ''}${profit} ВК (${profit >= 0 ? '+' : ''}${Math.round((profit / 100) * 100)}%)
+            </p>
+          </div>
+          <div class="max-w-md mx-auto bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs uppercase tracking-wider text-stone-400">Твой титул</div>
+            <div class="text-xl font-extrabold text-white mt-0.5">${title}</div>
+            <div class="text-xs text-amber-200/80 mt-1">${badge}</div>
+          </div>
+
+          <div class="max-w-2xl mx-auto text-left overflow-x-auto pt-2">
+            <table class="w-full text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-amber-400/25 text-amber-300">
+                  <th class="py-2 pr-3">Раунд</th>
+                  <th class="py-2 pr-3">Событие</th>
+                  <th class="py-2 pr-3">Твои ставки</th>
+                  <th class="py-2 text-right">Итог</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10">
+                ${p.roundResults.map((r, idx) => {
+                  const round = pack.rounds[idx];
+                  const betList = COMPANIES.filter(c => r.bets[c.id] > 0)
+                    .map(c => `${c.name}: ${r.bets[c.id]} (×${r.mults[c.id]})`)
+                    .join(', ') || 'Всё в кэше';
+                  return `
+                    <tr>
+                      <td class="py-2.5 pr-3 font-bold text-white">Раунд ${r.roundId}</td>
+                      <td class="py-2.5 pr-3 text-stone-300">${round && round.hasDice ? `Кубик ${r.diceFace} (t=${r.paramVal})` : 'Пределы'}</td>
+                      <td class="py-2.5 pr-3 text-amber-100">${betList}</td>
+                      <td class="py-2.5 text-right font-extrabold text-amber-300">${r.endCap} ВК</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            ${isOnline ? `
+              <button id="btnLeaveFinal" type="button" class="px-6 py-3 rounded-xl font-extrabold text-sm bg-amber-400 hover:bg-amber-300 text-stone-950">
+                Выйти из комнаты
+              </button>
+            ` : `
+              <button id="btnPlayAgain" type="button" class="px-6 py-3 rounded-xl font-extrabold text-sm bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-stone-950 shadow-lg">
+                Сыграть ещё раз
+              </button>
+              <button id="btnSwitchPackAndPlay" type="button" class="px-5 py-3 rounded-xl font-bold text-sm bg-purple-900/60 hover:bg-purple-800/70 border border-purple-400/35 text-purple-100 transition">
+                Попробовать ${PACKS[1 - state.packIdx].name}
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+
+      lucide.createIcons();
+      const b1 = document.getElementById('btnPlayAgain');
+      if (b1) b1.addEventListener('click', resetPlayerGame);
+      const b3 = document.getElementById('btnSwitchPackAndPlay');
+      if (b3) b3.addEventListener('click', () => {
+        state.packIdx = 1 - state.packIdx;
+        updatePackButton();
+        resetPlayerGame();
+      });
+      const b2 = document.getElementById('btnLeaveFinal');
+      if (b2) b2.addEventListener('click', leaveOnlineRoom);
+    }
+
+    function bindPlayerEvents() {
+      const p = state.player;
+
+      const joinForm = document.getElementById('joinRoomForm');
+      if (joinForm) {
+        joinForm.addEventListener('submit', e => {
+          e.preventDefault();
+          playerJoinRoom(document.getElementById('joinCode').value, document.getElementById('joinName').value);
+        });
+      }
+
+      document.querySelectorAll('[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const action = btn.dataset.action;
+          const compId = btn.dataset.comp;
+          const betSum = getPlayerBetSum();
+          const cashLeft = p.capital - betSum;
+          const selectedCount = getPlayerSelectedCount();
+
+          if (action === 'add') {
+            if (p.limitTwo && p.bets[compId] === 0 && selectedCount >= 2) {
+              showToast('Лимит: максимум 2 компании за раунд!', 'red');
+              return;
+            }
+            if (cashLeft >= 10) {
+              p.bets[compId] += 10;
+              playTone(440, 0.05, 'sine', 0.04);
+              renderPlayer();
+            }
+          } else if (action === 'sub') {
+            if (p.bets[compId] >= 10) {
+              p.bets[compId] -= 10;
+              playTone(330, 0.05, 'sine', 0.04);
+              renderPlayer();
+            }
+          } else if (action === 'all') {
+            if (p.limitTwo && p.bets[compId] === 0 && selectedCount >= 2) {
+              showToast('Лимит: максимум 2 компании за раунд!', 'red');
+              return;
+            }
+            const addable = Math.floor(cashLeft / 10) * 10;
+            if (addable > 0) {
+              p.bets[compId] += addable;
+              playTone(540, 0.07, 'triangle', 0.05);
+              renderPlayer();
+            }
+          }
+        });
+      });
+
+      const btnClear = document.getElementById('btnClearBets');
+      if (btnClear) btnClear.addEventListener('click', () => {
+        p.bets = { cocoa: 0, nuts: 0, gum: 0, tele: 0, candy: 0 };
+        renderPlayer();
+      });
+
+      const btnReset = document.getElementById('btnResetPlayer');
+      if (btnReset) btnReset.addEventListener('click', resetPlayerGame);
+
+      const btnTimer = document.getElementById('btnPlayerTimerToggle');
+      if (btnTimer) btnTimer.addEventListener('click', () => {
+        const round = getCurrentPack().rounds[p.roundIdx];
+        if (p.timerRunning) {
+          p.timerRunning = false;
+          clearTimer();
+          renderPlayer();
+        } else {
+          if (p.timerSec <= 0) p.timerSec = round.duration;
+          p.timerRunning = true;
+          clearTimer();
+          timerInterval = setInterval(() => {
+            if (!p.timerRunning || state.mode !== 'player') { clearTimer(); return; }
+            p.timerSec--;
+            if (p.timerSec <= 5 && p.timerSec > 0) playTone(660, 0.06, 'sine', 0.05);
+            const el = document.getElementById('playerTimerDisplay');
+            if (el) el.textContent = formatTime(p.timerSec);
+            if (p.timerSec <= 0) {
+              p.timerRunning = false;
+              clearTimer();
+              playCrashSound();
+              showToast('Время раунда вышло!', 'amber');
+              renderPlayer();
+            }
+          }, 1000);
+          renderPlayer();
+        }
+      });
+
+      const btnCommit = document.getElementById('btnCommitRound');
+      if (btnCommit) btnCommit.addEventListener('click', () => {
+        const round = getCurrentPack().rounds[p.roundIdx];
+        p.timerRunning = false;
+        clearTimer();
+        if (round.hasDice) {
+          p.phase = 'rolling';
+          renderPlayer();
+          let ticks = 0;
+          const animEl = document.getElementById('playerDiceAnim');
+          const rollInt = setInterval(() => {
+            ticks++;
+            playDiceTick();
+            if (animEl) animEl.textContent = Math.floor(Math.random() * 6) + 1;
+            if (ticks >= 12) {
+              clearInterval(rollInt);
+              const face = Math.floor(Math.random() * 6) + 1;
+              finishSoloRound(face, Math.ceil(face / 2));
+            }
+          }, 85);
+        } else {
+          finishSoloRound(null, null);
+        }
+      });
+
+      const btnNext = document.getElementById('btnNextRound');
+      if (btnNext) btnNext.addEventListener('click', () => {
+        if (p.roundIdx < 2) {
+          p.roundIdx++;
+          p.phase = 'betting';
+          p.bets = { cocoa: 0, nuts: 0, gum: 0, tele: 0, candy: 0 };
+          p.timerSec = getCurrentPack().rounds[p.roundIdx].duration;
+          p.timerRunning = false;
+          clearTimer();
+          renderPlayer();
+        } else {
+          p.phase = 'finished';
+          renderPlayer();
+          if (p.capital >= 200 && typeof confetti === 'function') {
+            confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+          }
+        }
+      });
+    }
+
+    function finishSoloRound(diceFace, paramVal) {
+      const p = state.player;
+      const round = getCurrentPack().rounds[p.roundIdx];
+      const startCap = p.capital;
+      const betSum = getPlayerBetSum();
+      const cashLeft = startCap - betSum;
+      const mults = {};
+      let returnedTotal = cashLeft;
+
+      COMPANIES.forEach(c => {
+        const m = getRoundMult(round, c.id, paramVal);
+        mults[c.id] = m;
+        if (p.bets[c.id] > 0) {
+          returnedTotal += Math.round(p.bets[c.id] * m);
+          if (m <= 0.5) p.hitMineCount++;
+          if (m > p.maxMultHit) p.maxMultHit = m;
+        }
+      });
+
+      let grantGiven = false;
+      if (returnedTotal === 0 && p.roundIdx < 2) {
+        returnedTotal = 20;
+        grantGiven = true;
+      }
+
+      p.capital = returnedTotal;
+      p.diceFace = diceFace;
+      p.paramVal = paramVal;
+      p.phase = 'result';
+      p.roundResults.push({
+        roundId: round.id,
+        diceFace,
+        paramVal,
+        bets: { ...p.bets },
+        mults,
+        startCap,
+        endCap: returnedTotal,
+        grantGiven,
+      });
+
+      if (returnedTotal > startCap) playWinChime();
+      else if (returnedTotal < startCap) playCrashSound();
+      renderPlayer();
+    }
+
+    function resetPlayerGame() {
+      clearTimer();
+      const pack = getCurrentPack();
+      state.player.roundIdx = 0;
+      state.player.phase = 'betting';
+      state.player.capital = 100;
+      state.player.bets = { cocoa: 0, nuts: 0, gum: 0, tele: 0, candy: 0 };
+      state.player.diceFace = null;
+      state.player.paramVal = null;
+      state.player.roundResults = [];
+      state.player.hitMineCount = 0;
+      state.player.maxMultHit = 0;
+      state.player.timerSec = pack.rounds[0].duration;
+      state.player.timerRunning = false;
+      renderPlayer();
+    }
+
+    // ====================== RENDER: HOST / TV MODE ======================
+    function renderHost() {
+      const container = document.getElementById('viewHost');
+      const h = state.host;
+      const pack = getCurrentPack();
+      const onlineList = Object.values(h.onlinePlayers || {});
+
+      const navTabs = [
+        { id: 'intro', label: '0. Лобби и QR-код' },
+        { id: 'r1',    label: '1. Производные' },
+        { id: 'r2',    label: '2. Матрицы 2×2' },
+        { id: 'r3',    label: '3. Пределы (Финал)' },
+        { id: 'board', label: '4. Лидерборд' },
+      ];
+
+      let bodyHtml = '';
+
+      if (h.screen === 'intro') {
+        const joinUrl = h.isOnlineRoom
+          ? `${window.location.origin}${window.location.pathname}?room=${h.roomCode}`
+          : '';
+        bodyHtml = `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="lg:col-span-2 glass-card-strong rounded-3xl p-6 sm:p-8 space-y-5">
+              <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+                  Wonka Stock Exchange • Мехмат
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-black gold-text">Новогоднее IPO Вилли Вонки</h2>
+                <p class="text-sm sm:text-base text-stone-200 leading-relaxed">
+                  Сканируй QR-код, получай <strong>100 ВК</strong> и черновик! В каждом раунде на экране 5 компаний с формулами от <strong>t</strong>. Посчитай при t = 1, 2, 3, сделай ставки со смартфона, а кубик решит, какое t выпадет!
+                </p>
+              </div>
+              ${renderScaleBar(true)}
+            </div>
+
+            <!-- Online Room / QR Card -->
+            <div class="glass-card-strong rounded-3xl p-6 flex flex-col items-center justify-between text-center space-y-4 border-emerald-400/35">
+              ${h.isOnlineRoom ? `
+                <div class="space-y-1">
+                  <div class="text-xs uppercase tracking-wider text-emerald-300 font-bold">Онлайн-комната активна</div>
+                  <div class="text-4xl font-black tracking-widest gold-text">${h.roomCode}</div>
+                </div>
+                <div id="qrBox" class="bg-white p-3 rounded-2xl shadow-lg"></div>
+                <div class="w-full space-y-2">
+                  <div class="text-xs text-stone-300">
+                    Подключено игроков: <strong id="hostOnlineCount" class="text-emerald-300 text-base">${onlineList.length}</strong>
+                  </div>
+                  ${onlineList.length > 0 ? `
+                    <div class="flex flex-wrap justify-center gap-1.5 max-h-24 overflow-y-auto">
+                      ${onlineList.map(pl => `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-bold text-emerald-200">${pl.name}</span>`).join('')}
+                    </div>
+                  ` : '<div class="text-[11px] text-stone-400">Гости сканируют QR-код и появляются здесь...</div>'}
+                </div>
+              ` : `
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-300 mt-2">
+                  <i data-lucide="qr-code" class="w-8 h-8"></i>
+                </div>
+                <div class="space-y-1.5">
+                  <h3 class="text-lg font-extrabold text-white">Запустить онлайн-комнату</h3>
+                  <p class="text-xs text-stone-300">Создаст 4-значный код и QR-код для телефонов всех 15 участников с авто-лидербордом.</p>
+                </div>
+                <button id="btnCreateRoom" type="button" class="w-full py-3 rounded-xl font-extrabold text-sm bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-stone-950 shadow-lg transition">
+                  Создать комнату и QR
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      } else if (h.screen === 'r1' || h.screen === 'r2' || h.screen === 'r3') {
+        const roundIdx = h.screen === 'r1' ? 0 : h.screen === 'r2' ? 1 : 2;
+        const round = pack.rounds[roundIdx];
+        const readyCount = onlineList.filter(pl => pl.betsSubmittedRound === roundIdx).length;
+
+        bodyHtml = `
+          <div class="glass-card-strong rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h2 class="text-xl sm:text-2xl font-black text-white">${round.title}</h2>
+                ${h.isOnlineRoom ? `
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+                    Ставки сдали: <span id="hostReadyCount">${readyCount}/${onlineList.length}</span>
+                  </span>
+                ` : ''}
+              </div>
+              <p class="text-xs sm:text-sm text-amber-200/80">${round.subtitle}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center gap-2 bg-black/50 border border-amber-400/30 rounded-xl px-3.5 py-2">
+                <span id="hostTimerDisplay" class="text-2xl sm:text-3xl font-black font-mono ${h.timerSec <= 15 ? 'text-rose-400' : 'text-amber-300'}">${formatTime(h.timerSec)}</span>
+                <button id="btnHostTimerToggle" type="button" class="px-2.5 py-1 rounded-lg bg-amber-400 text-stone-950 font-extrabold text-xs">
+                  ${h.timerRunning ? 'Пауза' : 'Старт'}
+                </button>
+                <button id="btnHostTimerReset" type="button" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-stone-200" title="Сбросить таймер">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+
+              ${round.hasDice ? `
+                <button id="btnHostRoll" type="button" class="px-4 py-2.5 rounded-xl font-extrabold text-sm bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-stone-950 shadow-lg flex items-center gap-2">
+                  <i data-lucide="dices" class="w-4 h-4"></i>
+                  <span>Бросить кубик</span>
+                </button>
+              ` : ''}
+
+              <button id="btnHostReveal" type="button" class="px-4 py-2.5 rounded-xl font-extrabold text-sm ${h.revealAnswers ? 'bg-emerald-500 text-stone-950' : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'} transition">
+                ${h.revealAnswers ? 'Скрыть ответы' : 'Открыть множители'}
+              </button>
+            </div>
+          </div>
+
+          ${round.hasDice ? renderScaleBar(true) : ''}
+
+          ${round.hasDice && (h.isRolling || h.diceFace !== null) ? `
+            <div class="glass-card-strong rounded-2xl p-4 flex items-center justify-center gap-5 border-amber-400/60">
+              <div id="hostDiceBox" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-stone-950 font-black text-3xl flex items-center justify-center shadow-xl ${h.isRolling ? 'rolling' : ''}">
+                ${h.isRolling ? '?' : h.diceFace}
+              </div>
+              <div class="text-left">
+                <div class="text-xs uppercase tracking-wider text-amber-300 font-bold">Результат броска</div>
+                <div class="text-xl sm:text-2xl font-black text-white">
+                  ${h.isRolling ? 'Кубик летит...' : `Выпало ${h.diceFace} → сработало t = ${h.paramVal}!`}
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${COMPANIES.map(comp => {
+              const item = round.items[comp.id];
+              const showMult = h.revealAnswers && (!round.hasDice || h.paramVal !== null);
+              const mult = showMult ? getRoundMult(round, comp.id, h.paramVal) : null;
+              const val = (showMult && round.hasDice) ? item.vals[h.paramVal] : null;
+              return `
+                <div class="rounded-2xl p-5 bg-gradient-to-br ${comp.accent} border flex flex-col justify-between">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <div>
+                      <h3 class="text-lg font-black text-white">${comp.name}</h3>
+                      <p class="text-xs text-stone-300">${comp.dept}</p>
+                    </div>
+                    ${showMult ? `<span class="px-3 py-1 rounded-xl border text-xl font-black ${multBadgeClass(mult)}">×${mult}</span>` : ''}
+                  </div>
+                  <div class="bg-black/50 border border-white/15 rounded-xl px-4 py-5 text-center math-expr text-2xl sm:text-3xl text-amber-100 min-h-[94px] flex items-center justify-center">
+                    ${item.expr}
+                  </div>
+                  ${h.revealAnswers ? `
+                    <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs text-stone-200">
+                      <span>${item.key}${round.hasDice && h.paramVal ? ` = <strong class="text-white">${val}</strong>` : ''}</span>
+                      <span class="text-amber-300/90 font-semibold">${item.role}</span>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        // Leaderboard: automatic from onlinePlayers if online room active, else manual
+        const rows = h.isOnlineRoom
+          ? onlineList.map((pl, i) => ({
+              id: i,
+              name: pl.name,
+              score: pl.capital,
+              note: `${pl.hitMineCount === 0 ? 'Без обвалов' : ''}${pl.maxMultHit >= 3 ? (pl.hitMineCount === 0 ? ' • ' : '') + 'Поймал ×3' : ''}`
+            }))
+          : h.manualBoard;
+        const sorted = [...rows].sort((a, b) => b.score - a.score);
+
+        bodyHtml = `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="lg:col-span-2 glass-card-strong rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-xl sm:text-2xl font-black gold-text flex items-center gap-2">
+                  <i data-lucide="trophy" class="w-6 h-6 text-amber-400"></i>
+                  Лидерборд ${h.isOnlineRoom ? `(Комната ${h.roomCode} — авто)` : '(ручной)'}
+                </h2>
+                ${!h.isOnlineRoom ? `
+                  <button id="btnClearBoard" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200">
+                    Очистить
+                  </button>
+                ` : ''}
+              </div>
+              <div class="space-y-2.5">
+                ${sorted.length === 0 ? '<p class="text-sm text-stone-400 py-6 text-center">Пока нет результатов.</p>' : sorted.map((row, idx) => `
+                  <div class="flex items-center justify-between gap-3 rounded-xl px-4 py-3 ${idx === 0 ? 'bg-amber-400/20 border border-amber-400/50' : 'bg-white/5 border border-white/10'}">
+                    <div class="flex items-center gap-3">
+                      <span class="w-8 h-8 rounded-lg ${idx === 0 ? 'bg-amber-400 text-stone-950' : 'bg-white/10 text-amber-200'} font-black flex items-center justify-center">
+                        ${idx + 1}
+                      </span>
+                      <div>
+                        <div class="font-extrabold text-white text-base">${row.name}</div>
+                        ${row.note ? `<div class="text-xs text-emerald-300">${row.note}</div>` : ''}
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="text-xl font-black gold-text">${row.score} ВК</span>
+                      ${!h.isOnlineRoom ? `
+                        <button type="button" data-del-leader="${row.id}" class="p-1.5 rounded-lg hover:bg-rose-500/20 text-stone-400 hover:text-rose-300">
+                          <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+              <div class="text-xs text-stone-300 space-y-1.5">
+                <div class="font-bold text-amber-300 text-sm">3 номинации пикета:</div>
+                <div>• <strong>Финансовый директор</strong> — макс. ВК</div>
+                <div>• <strong>Главный аналитик</strong> — без попаданий в ×0.5 / ×0</div>
+                <div>• <strong>Король риска</strong> — поймал ×3 или камбэк</div>
+              </div>
+              ${!h.isOnlineRoom ? `
+                <form id="leaderForm" class="space-y-3 pt-3 border-t border-white/10">
+                  <div class="font-bold text-white text-sm">Добавить участника вручную</div>
+                  <input id="leaderName" type="text" required placeholder="Имя / Ник"
+                    class="w-full px-3 py-2 rounded-xl bg-black/45 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400" />
+                  <input id="leaderScore" type="number" required min="0" step="5" placeholder="Капитал (ВК)"
+                    class="w-full px-3 py-2 rounded-xl bg-black/45 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400" />
+                  <input id="leaderNote" type="text" placeholder="Заметка (Поймал ×3)"
+                    class="w-full px-3 py-2 rounded-xl bg-black/45 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400" />
+                  <button type="submit" class="w-full py-2.5 rounded-xl font-extrabold text-sm bg-amber-400 hover:bg-amber-300 text-stone-950 transition">
+                    Добавить в топ
+                  </button>
+                </form>
+              ` : '<div class="pt-3 border-t border-white/10 text-xs text-emerald-300">Лидерборд обновляется автоматически со всех телефонов в комнате!</div>'}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            ${navTabs.map(t => `
+              <button type="button" data-host-tab="${t.id}"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition border ${h.screen === t.id ? 'bg-amber-400 text-stone-950 border-amber-300 shadow-md' : 'bg-white/5 hover:bg-white/10 text-stone-200 border-white/10'}">
+                ${t.label}
+              </button>
+            `).join('')}
+          </div>
+          <button id="btnToggleLimitTwo" type="button" class="px-3 py-2 rounded-xl text-xs font-bold border transition ${h.limitTwo ? 'bg-amber-400/20 border-amber-400/50 text-amber-200' : 'bg-white/5 border-white/15 text-stone-300'}">
+            Лимит 2 компании: ${h.limitTwo ? 'ВКЛ' : 'ВЫКЛ'}
+          </button>
+        </div>
+        ${bodyHtml}
+      `;
+
+      lucide.createIcons();
+
+      // Render QR code if online room active on intro screen
+      if (h.screen === 'intro' && h.isOnlineRoom && typeof QRCode === 'function') {
+        const qrEl = document.getElementById('qrBox');
+        if (qrEl) {
+          qrEl.innerHTML = '';
+          const url = `${window.location.origin}${window.location.pathname}?room=${h.roomCode}`;
+          new QRCode(qrEl, { text: url, width: 168, height: 168, colorDark: '#140b18', colorLight: '#ffffff' });
+        }
+      }
+
+      bindHostEvents();
+    }
+
+    function bindHostEvents() {
+      const h = state.host;
+      const pack = getCurrentPack();
+
+      const btnCreate = document.getElementById('btnCreateRoom');
+      if (btnCreate) btnCreate.addEventListener('click', hostCreateRoom);
+
+      const btnLimit = document.getElementById('btnToggleLimitTwo');
+      if (btnLimit) btnLimit.addEventListener('click', () => {
+        h.limitTwo = !h.limitTwo;
+        state.player.limitTwo = h.limitTwo;
+        hostPushState();
+        renderHost();
+      });
+
+      document.querySelectorAll('[data-host-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearTimer();
+          h.timerRunning = false;
+          h.screen = btn.dataset.hostTab;
+          h.diceFace = null;
+          h.paramVal = null;
+          h.isRolling = false;
+          h.revealAnswers = false;
+          if (h.screen === 'r1') h.timerSec = pack.rounds[0].duration;
+          if (h.screen === 'r2') h.timerSec = pack.rounds[1].duration;
+          if (h.screen === 'r3') h.timerSec = pack.rounds[2].duration;
+          hostPushState();
+          renderHost();
+        });
+      });
+
+      const btnTimerToggle = document.getElementById('btnHostTimerToggle');
+      if (btnTimerToggle) btnTimerToggle.addEventListener('click', () => {
+        if (h.timerRunning) {
+          h.timerRunning = false;
+          clearTimer();
+          renderHost();
+        } else {
+          h.timerRunning = true;
+          clearTimer();
+          timerInterval = setInterval(() => {
+            if (!h.timerRunning || state.mode !== 'host') { clearTimer(); return; }
+            h.timerSec--;
+            if (h.timerSec <= 5 && h.timerSec > 0) playTone(660, 0.06, 'sine', 0.06);
+            const el = document.getElementById('hostTimerDisplay');
+            if (el) el.textContent = formatTime(h.timerSec);
+            if (h.timerSec <= 0) {
+              h.timerRunning = false;
+              clearTimer();
+              playCrashSound();
+              showToast('Время вышло! Ручки вверх!', 'amber');
+              renderHost();
+            }
+          }, 1000);
+          renderHost();
+        }
+      });
+
+      const btnTimerReset = document.getElementById('btnHostTimerReset');
+      if (btnTimerReset) btnTimerReset.addEventListener('click', () => {
+        clearTimer();
+        h.timerRunning = false;
+        const idx = h.screen === 'r1' ? 0 : h.screen === 'r2' ? 1 : 2;
+        h.timerSec = pack.rounds[idx].duration;
+        renderHost();
+      });
+
+      const btnRoll = document.getElementById('btnHostRoll');
+      if (btnRoll) btnRoll.addEventListener('click', () => {
+        if (h.isRolling) return;
+        clearTimer();
+        h.timerRunning = false;
+        h.isRolling = true;
+        renderHost();
+        let ticks = 0;
+        const box = document.getElementById('hostDiceBox');
+        const rollInt = setInterval(() => {
+          ticks++;
+          playDiceTick();
+          if (box) box.textContent = Math.floor(Math.random() * 6) + 1;
+          if (ticks >= 14) {
+            clearInterval(rollInt);
+            h.isRolling = false;
+            h.diceFace = Math.floor(Math.random() * 6) + 1;
+            h.paramVal = Math.ceil(h.diceFace / 2);
+            h.revealAnswers = true;
+            playWinChime();
+            hostPushState();
+            renderHost();
+          }
+        }, 80);
+      });
+
+      const btnReveal = document.getElementById('btnHostReveal');
+      if (btnReveal) btnReveal.addEventListener('click', () => {
+        if ((h.screen === 'r1' || h.screen === 'r2') && h.paramVal === null && !h.revealAnswers) {
+          showToast('Сначала брось кубик, чтобы определить t!', 'amber');
+          return;
+        }
+        h.revealAnswers = !h.revealAnswers;
+        if (h.revealAnswers && h.screen === 'r3') playWinChime();
+        hostPushState();
+        renderHost();
+      });
+
+      const form = document.getElementById('leaderForm');
+      if (form) form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('leaderName').value.trim();
+        const score = parseInt(document.getElementById('leaderScore').value, 10);
+        const note = document.getElementById('leaderNote').value.trim();
+        if (!name || isNaN(score)) return;
+        h.manualBoard.push({ id: h.nextLeaderId++, name, score, note });
+        playWinChime();
+        renderHost();
+      });
+
+      const btnClearBoard = document.getElementById('btnClearBoard');
+      if (btnClearBoard) btnClearBoard.addEventListener('click', () => {
+        h.manualBoard = [];
+        renderHost();
+      });
+
+      document.querySelectorAll('[data-del-leader]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.dataset.delLeader, 10);
+          h.manualBoard = h.manualBoard.filter(x => x.id !== id);
+          renderHost();
+        });
+      });
+    }
+
+    // ====================== HEADER & MODALS ======================
+    function updateModeUI() {
+      const btnP = document.getElementById('btnModePlayer');
+      const btnH = document.getElementById('btnModeHost');
+      const vP = document.getElementById('viewPlayer');
+      const vH = document.getElementById('viewHost');
+
+      if (state.mode === 'player') {
+        btnP.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-400 text-stone-950 shadow transition';
+        btnH.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-amber-100/80 hover:text-white transition';
+        vP.classList.remove('hidden');
+        vH.classList.add('hidden');
+        renderPlayer();
+      } else {
+        btnH.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-400 text-stone-950 shadow transition';
+        btnP.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-amber-100/80 hover:text-white transition';
+        vH.classList.remove('hidden');
+        vP.classList.add('hidden');
+        renderHost();
+      }
+    }
+
+    function updatePackButton() {
+      document.getElementById('packLabel').textContent = state.packIdx === 0 ? 'Пак 1' : 'Пак 2';
+    }
+
+    function openSyncModal() {
+      document.getElementById('inputFirebaseUrl').value = state.firebaseUrl || '';
+      const m = document.getElementById('syncModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    document.getElementById('btnModePlayer').addEventListener('click', () => {
+      clearTimer();
+      state.host.timerRunning = false;
+      state.mode = 'player';
+      updateModeUI();
+    });
+
+    document.getElementById('btnModeHost').addEventListener('click', () => {
+      clearTimer();
+      state.player.timerRunning = false;
+      state.mode = 'host';
+      updateModeUI();
+    });
+
+    document.getElementById('btnTogglePack').addEventListener('click', () => {
+      state.packIdx = 1 - state.packIdx;
+      updatePackButton();
+      resetPlayerGame();
+      state.host.diceFace = null;
+      state.host.paramVal = null;
+      state.host.revealAnswers = false;
+      hostPushState();
+      if (state.mode === 'host') renderHost();
+      showToast(`Переключено на ${getCurrentPack().name}`, 'amber');
+    });
+
+    document.getElementById('btnToggleSound').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+      lucide.createIcons();
+      showToast(soundEnabled ? 'Звук включён' : 'Звук выключен', 'amber');
+    });
+
+    const rulesModal = document.getElementById('rulesModal');
+    document.getElementById('btnShowRules').addEventListener('click', () => {
+      rulesModal.classList.remove('hidden');
+      rulesModal.classList.add('flex');
+    });
+    document.getElementById('btnCloseRules').addEventListener('click', () => {
+      rulesModal.classList.add('hidden');
+      rulesModal.classList.remove('flex');
+    });
+    rulesModal.addEventListener('click', e => {
+      if (e.target === rulesModal) { rulesModal.classList.add('hidden'); rulesModal.classList.remove('flex'); }
+    });
+
+    const syncModal = document.getElementById('syncModal');
+    document.getElementById('btnOpenSync').addEventListener('click', openSyncModal);
+    document.getElementById('btnCloseSync').addEventListener('click', () => {
+      syncModal.classList.add('hidden');
+      syncModal.classList.remove('flex');
+    });
+    syncModal.addEventListener('click', e => {
+      if (e.target === syncModal) { syncModal.classList.add('hidden'); syncModal.classList.remove('flex'); }
+    });
+
+    document.getElementById('btnSaveFirebase').addEventListener('click', () => {
+      const val = document.getElementById('inputFirebaseUrl').value.trim();
+      if (!val.startsWith('https://')) {
+        showToast('URL должен начинаться с https://', 'red');
+        return;
+      }
+      saveFirebaseUrl(val);
+      syncModal.classList.add('hidden');
+      syncModal.classList.remove('flex');
+      showToast('Firebase подключён! Теперь ведущий может создать комнату.', 'green');
+    });
+
+    document.getElementById('btnClearFirebase').addEventListener('click', () => {
+      saveFirebaseUrl('');
+      syncModal.classList.add('hidden');
+      syncModal.classList.remove('flex');
+      showToast('Переключено в локальный офлайн-режим', 'amber');
+    });
+
+    // Init + check ?room=XXXX from QR-code scan
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSyncUI();
+      updatePackButton();
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const roomParam = (params.get('room') || '').trim().toUpperCase();
+        if (roomParam) {
+          state.mode = 'player';
+          state.player.roomCode = roomParam;
+        }
+      } catch (e) {}
+      updateModeUI();
+    });
+  </script>
+</body>
+</html>
