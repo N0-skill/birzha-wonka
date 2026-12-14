@@ -353,30 +353,33 @@
       setTimeout(() => playTone(145, 0.25, 'sawtooth', 0.05), 120);
     }
 
-    // ====================== FAST NO-CACHE FIREBASE REST ======================
+    // ====================== REALTIME FIREBASE REST + SSE ======================
+    function sanitizeFirebaseUrl(url) {
+      const clean = (url || '').trim().split(/[?#]/)[0].replace(/\/+$/, '');
+      if (!clean.startsWith('https://')) return '';
+      if (!clean.includes('firebaseio.com') && !clean.includes('firebasedatabase.app')) return '';
+      return clean;
+    }
+
     function loadSavedFirebaseUrl() {
       let saved = '';
       try { saved = localStorage.getItem('wse_firebase_url') || ''; } catch (e) {}
-      const raw = (saved || DEFAULT_FIREBASE_URL || '').trim().replace(/\/+$/, '');
-      return raw.startsWith('https://') ? raw : '';
+      return sanitizeFirebaseUrl(saved) || sanitizeFirebaseUrl(DEFAULT_FIREBASE_URL);
     }
 
     function saveFirebaseUrl(url) {
-      const clean = (url || '').trim().replace(/\/+$/, '');
+      const clean = sanitizeFirebaseUrl(url);
       try {
         if (clean) localStorage.setItem('wse_firebase_url', clean);
         else localStorage.removeItem('wse_firebase_url');
       } catch (e) {}
-      state.firebaseUrl = clean;
+      state.firebaseUrl = clean || sanitizeFirebaseUrl(DEFAULT_FIREBASE_URL);
       updateSyncUI();
     }
 
     async function fbGet(path) {
       if (!state.firebaseUrl) return null;
-      const res = await fetch(`${state.firebaseUrl}/${path}.json?_t=${Date.now()}`, {
-        cache: 'no-store',
-        headers: { 'Cache-Control': 'no-cache' }
-      });
+      const res = await fetch(`${state.firebaseUrl}/${path}.json?_t=${Date.now()}`);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return await res.json();
     }
@@ -385,19 +388,6 @@
       if (!state.firebaseUrl) return null;
       const res = await fetch(`${state.firebaseUrl}/${path}.json`, {
         method: 'PUT',
-        cache: 'no-store',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return await res.json();
-    }
-
-    async function fbPatch(path, data) {
-      if (!state.firebaseUrl) return null;
-      const res = await fetch(`${state.firebaseUrl}/${path}.json`, {
-        method: 'PATCH',
-        cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
@@ -461,6 +451,7 @@
     let timerInterval = null;
     let pollTimeout = null;
     let pollToken = 0;
+    let roomEventSource = null;
 
     function clearTimer() {
       if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
@@ -468,6 +459,10 @@
     function stopPolling() {
       pollToken++;
       if (pollTimeout) { clearTimeout(pollTimeout); pollTimeout = null; }
+      if (roomEventSource) {
+        try { roomEventSource.close(); } catch (e) {}
+        roomEventSource = null;
+      }
     }
 
     function showToast(msg, tone = 'amber') {
@@ -538,6 +533,22 @@
     }
 
     // ====================== FAST SYNC: HOST ======================
+    function buildHostRoomPayload() {
+      const h = state.host;
+      const roundIdx = h.screen === 'r1' ? 0 : h.screen === 'r2' ? 1 : h.screen === 'r3' ? 2 : 0;
+      return {
+        code: h.roomCode,
+        rev: Date.now(),
+        packIdx: state.packIdx,
+        limitTwo: h.limitTwo,
+        screen: h.screen,
+        roundIdx,
+        diceFace: h.diceFace,
+        paramVal: h.paramVal,
+        revealAnswers: h.revealAnswers,
+      };
+    }
+
     async function hostCreateRoom() {
       if (!state.firebaseUrl) { openSyncModal(); return; }
       const code = genRoomCode();
@@ -551,43 +562,23 @@
       h.onlinePlayers = {};
       h.lastPlayersSig = '';
       try {
-        await fbPut(`rooms/${code}`, {
-          code,
-          rev: Date.now(),
-          packIdx: state.packIdx,
-          limitTwo: h.limitTwo,
-          screen: 'intro',
-          roundIdx: 0,
-          diceFace: null,
-          paramVal: null,
-          revealAnswers: false,
-        });
+        await fbPut(`rooms/${code}/state`, buildHostRoomPayload());
         showToast(`Комната ${code} создана`, 'green');
         startHostPolling();
         renderHost();
       } catch (e) {
         h.isOnlineRoom = false;
-        showToast('Ошибка Firebase. Проверь URL и Test mode.', 'red');
+        showToast(`Ошибка Firebase (${e.message || 'сеть'}). Проверь Rules.`, 'red');
       }
     }
 
     async function hostPushState() {
       const h = state.host;
       if (!h.isOnlineRoom || !h.roomCode || !state.firebaseUrl) return;
-      const roundIdx = h.screen === 'r1' ? 0 : h.screen === 'r2' ? 1 : h.screen === 'r3' ? 2 : 0;
       try {
-        await fbPatch(`rooms/${h.roomCode}`, {
-          rev: Date.now(),
-          packIdx: state.packIdx,
-          limitTwo: h.limitTwo,
-          screen: h.screen,
-          roundIdx,
-          diceFace: h.diceFace,
-          paramVal: h.paramVal,
-          revealAnswers: h.revealAnswers,
-        });
+        await fbPut(`rooms/${h.roomCode}/state`, buildHostRoomPayload());
       } catch (e) {
-        showToast('Сбой отправки состояния в Firebase', 'red');
+        showToast(`Сбой отправки (${e.message || 'сеть'})`, 'red');
       }
     }
 
@@ -629,14 +620,45 @@
       }
     }
 
-    // ====================== FAST SYNC: PLAYER (450ms NO-CACHE) ======================
+    // ====================== REALTIME SYNC: PLAYER (SSE + 700ms FALLBACK) ======================
+    async function applyRoomState(room) {
+      const p = state.player;
+      if (!room || !room.rev || room.rev === p.lastRev) return;
+      const prevScreen = p.roomSnapshot ? p.roomSnapshot.screen : null;
+      p.lastRev = room.rev;
+      p.roomSnapshot = room;
+      state.packIdx = room.packIdx || 0;
+      p.limitTwo = !!room.limitTwo;
+
+      if (room.screen !== prevScreen && (room.screen === 'r1' || room.screen === 'r2' || room.screen === 'r3')) {
+        p.roundIdx = room.roundIdx;
+        p.bets = { cocoa: 0, nuts: 0, gum: 0, tele: 0, candy: 0 };
+        p.betsLocked = false;
+        playTone(520, 0.08, 'triangle', 0.05);
+      }
+
+      if (room.revealAnswers && (room.screen === 'r1' || room.screen === 'r2' || room.screen === 'r3')) {
+        const rKey = String(room.roundIdx);
+        if (!p.settledRounds[rKey]) {
+          p.settledRounds[rKey] = true;
+          await settleOnlinePlayerRound(room);
+        }
+      }
+
+      if (room.screen === 'board' && prevScreen !== 'board' && p.capital >= 200 && typeof confetti === 'function') {
+        confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+      }
+
+      renderPlayer();
+    }
+
     async function playerJoinRoom(codeInput, nameInput) {
       if (!state.firebaseUrl) { openSyncModal(); return; }
       const code = codeInput.trim().toUpperCase();
       const name = nameInput.trim();
       if (!code || !name) { showToast('Введи код комнаты и имя', 'red'); return; }
       try {
-        const room = await fbGet(`rooms/${code}`);
+        const room = await fbGet(`rooms/${code}/state`);
         if (!room) { showToast(`Комната ${code} не найдена`, 'red'); return; }
         const p = state.player;
         p.roomCode = code;
@@ -669,49 +691,39 @@
         startPlayerPolling();
         renderPlayer();
       } catch (e) {
-        showToast('Ошибка подключения к Firebase', 'red');
+        showToast(`Ошибка подключения (${e.message || 'сеть'})`, 'red');
       }
     }
 
     function startPlayerPolling() {
       stopPolling();
       const myToken = pollToken;
+      const p = state.player;
+
+      try {
+        if (typeof EventSource !== 'undefined' && state.firebaseUrl && p.roomCode) {
+          const es = new EventSource(`${state.firebaseUrl}/rooms/${p.roomCode}/state.json`);
+          roomEventSource = es;
+          es.addEventListener('put', (ev) => {
+            if (myToken !== pollToken) return;
+            try {
+              const payload = JSON.parse(ev.data);
+              if (payload && payload.path === '/' && payload.data) {
+                applyRoomState(payload.data);
+              }
+            } catch (e) {}
+          });
+        }
+      } catch (e) {}
+
       async function tick() {
         if (myToken !== pollToken) return;
-        const p = state.player;
         if (state.mode !== 'player' || !p.joinedOnline || !p.roomCode) return;
         try {
-          const room = await fbGet(`rooms/${p.roomCode}`);
-          if (room && room.rev !== p.lastRev) {
-            const prevScreen = p.roomSnapshot ? p.roomSnapshot.screen : null;
-            p.lastRev = room.rev;
-            p.roomSnapshot = room;
-            state.packIdx = room.packIdx || 0;
-            p.limitTwo = !!room.limitTwo;
-
-            if (room.screen !== prevScreen && (room.screen === 'r1' || room.screen === 'r2' || room.screen === 'r3')) {
-              p.roundIdx = room.roundIdx;
-              p.bets = { cocoa: 0, nuts: 0, gum: 0, tele: 0, candy: 0 };
-              p.betsLocked = false;
-              playTone(520, 0.08, 'triangle', 0.05);
-            }
-
-            if (room.revealAnswers && (room.screen === 'r1' || room.screen === 'r2' || room.screen === 'r3')) {
-              const rKey = String(room.roundIdx);
-              if (!p.settledRounds[rKey]) {
-                p.settledRounds[rKey] = true;
-                await settleOnlinePlayerRound(room);
-              }
-            }
-
-            if (room.screen === 'board' && prevScreen !== 'board' && p.capital >= 200 && typeof confetti === 'function') {
-              confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
-            }
-
-            renderPlayer();
-          }
+          const room = await fbGet(`rooms/${p.roomCode}/state`);
+          if (room) await applyRoomState(room);
         } catch (e) {}
-        if (myToken === pollToken) pollTimeout = setTimeout(tick, 450);
+        if (myToken === pollToken) pollTimeout = setTimeout(tick, 700);
       }
       tick();
     }
@@ -758,7 +770,8 @@
       else if (returnedTotal < startCap) playCrashSound();
 
       try {
-        await fbPatch(`rooms/${p.roomCode}/players/${p.playerId}`, {
+        await fbPut(`rooms/${p.roomCode}/players/${p.playerId}`, {
+          name: p.playerName,
           capital: p.capital,
           hitMineCount: p.hitMineCount,
           maxMultHit: p.maxMultHit,
@@ -774,9 +787,12 @@
       playTone(620, 0.08, 'triangle', 0.05);
       renderPlayer();
       try {
-        await fbPatch(`rooms/${p.roomCode}/players/${p.playerId}`, {
-          betsSubmittedRound: p.roomSnapshot.roundIdx,
+        await fbPut(`rooms/${p.roomCode}/players/${p.playerId}`, {
+          name: p.playerName,
           capital: p.capital,
+          hitMineCount: p.hitMineCount,
+          maxMultHit: p.maxMultHit,
+          betsSubmittedRound: p.roomSnapshot.roundIdx,
         });
       } catch (e) {}
     }
