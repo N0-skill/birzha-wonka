@@ -70,11 +70,45 @@
     }
     .math-matrix-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(24px, auto));
-      gap: 4px 14px;
+      grid-template-columns: repeat(2, minmax(22px, auto));
+      gap: 3px 12px;
+      text-align: center;
+      padding: 0 5px;
+      font-size: 1.05rem;
+      line-height: 1.25;
+    }
+    .math-matrix-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(20px, auto));
+      gap: 2px 11px;
       text-align: center;
       padding: 0 6px;
-      font-size: 1.15rem;
+      font-size: 0.98rem;
+      line-height: 1.25;
+    }
+    .math-matrix-bracket-3 {
+      font-size: 3.15rem;
+      line-height: 0.92;
+      font-weight: 200;
+      color: #eab308;
+      user-select: none;
+    }
+    .math-lim {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1;
+      margin-right: 5px;
+    }
+    .math-lim .lim-word {
+      font-size: 0.95em;
+    }
+    .math-lim .lim-sub {
+      font-size: 0.58em;
+      color: #a1a1aa;
+      margin-top: 2px;
+      white-space: nowrap;
     }
     @keyframes diceSpin {
       0% { transform: rotate(0deg) scale(1); }
@@ -233,6 +267,12 @@
     function mat2(a, b, c, d) {
       return `<span class="math-matrix"><span class="math-matrix-bracket">(</span><span class="math-matrix-grid"><span>${a}</span><span>${b}</span><span>${c}</span><span>${d}</span></span><span class="math-matrix-bracket">)</span></span>`;
     }
+    function mat3(a, b, c, d, e, f, g, h, i) {
+      return `<span class="math-matrix"><span class="math-matrix-bracket-3">(</span><span class="math-matrix-grid-3"><span>${a}</span><span>${b}</span><span>${c}</span><span>${d}</span><span>${e}</span><span>${f}</span><span>${g}</span><span>${h}</span><span>${i}</span></span><span class="math-matrix-bracket-3">)</span></span>`;
+    }
+    function lim(sub) {
+      return `<span class="math-lim"><span class="lim-word">lim</span><span class="lim-sub">${sub}</span></span>`;
+    }
 
     function scoreToMult(val) {
       if (val < 0) return 0.5;
@@ -249,43 +289,43 @@
           {
             id: 1,
             title: 'Раунд 1 · Производные',
-            subtitle: 'Найди P\'(t) при t = 1, 2, 3',
+            subtitle: 'Найди f\'(t) при t = 1, 2, 3',
             duration: 120,
             hasDice: true,
             items: {
-              cocoa: { expr: 'P(t) = t² + t + 5',         key: '2t + 1',        vals: { 1: 3, 2: 5, 3: 7 },       role: 'Победная' },
-              tele:  { expr: 'P(t) = t³ − 3t² + 2t',      key: '3t² − 6t + 2',  vals: { 1: -1, 2: 2, 3: 11 },     role: 'Победная (×3)' },
-              candy: { expr: 'P(t) = 2t − 0.5t² + 6',     key: '2 − t',         vals: { 1: 1, 2: 0, 3: -1 },      role: 'Нейтральная' },
-              nuts:  { expr: 'P(t) = −t² + 2t + 10',      key: '−2t + 2',       vals: { 1: 0, 2: -2, 3: -4 },     role: 'Убыточная' },
-              gum:   { expr: 'P(t) = 2 ln(t) − 2t + 15',  key: `${frac('2','t')} − 2`, vals: { 1: 0, 2: -1, 3: -1.33 }, role: 'Убыточная' },
+              cocoa: { expr: 'f(t) = (t − 1)e<sup>t−1</sup> + 2t',               key: 't·e^(t−1) + 2',     vals: { 1: 3, 2: 7.44, 3: 24.2 },    role: 'Победная' },
+              tele:  { expr: 'f(t) = (t − 1)³ − 3t + 5',                           key: '3(t − 1)² − 3',     vals: { 1: -3, 2: 0, 3: 9 },         role: 'Риск (×3)' },
+              candy: { expr: 'f(t) = 2 ln(t) − t',                                 key: `${frac('2','t')} − 1`, vals: { 1: 1, 2: 0, 3: -0.33 }, role: 'Нейтральная' },
+              nuts:  { expr: `f(t) = ${frac('1','π')}(sin πt + cos πt)`,           key: '(−1)^t',            vals: { 1: -1, 2: 1, 3: -1 },        role: 'Убыточная' },
+              gum:   { expr: `f(t) = ${frac('10','t + 1')}`,                       key: `−${frac('10','(t+1)²')}`, vals: { 1: -2.5, 2: -1.11, 3: -0.63 }, role: 'Убыточная' },
             }
           },
           {
             id: 2,
-            title: 'Раунд 2 · Матрицы 2×2',
-            subtitle: 'Найди определитель (ad − bc) при t = 1, 2, 3',
+            title: 'Раунд 2 · Матрицы 3×3',
+            subtitle: 'Найди определитель det(A) по строке/столбцу с нулями при t = 1, 2, 3',
             duration: 120,
             hasDice: true,
             items: {
-              nuts:  { expr: `A = ${mat2('5','t','1','1')}`, key: '5 − t',   vals: { 1: 4, 2: 3, 3: 2 },   role: 'Победная' },
-              tele:  { expr: `A = ${mat2('t','4','1','4')}`, key: '4t − 4',  vals: { 1: 0, 2: 4, 3: 8 },   role: 'Победная (×3)' },
-              candy: { expr: `A = ${mat2('2','t','1','1')}`, key: '2 − t',   vals: { 1: 1, 2: 0, 3: -1 },  role: 'Нейтральная' },
-              gum:   { expr: `A = ${mat2('1','t','2','2')}`, key: '2 − 2t',  vals: { 1: 0, 2: -2, 3: -4 }, role: 'Убыточная' },
-              cocoa: { expr: `A = ${mat2('2','t','4','2')}`, key: '4 − 4t',  vals: { 1: 0, 2: -4, 3: -8 }, role: 'Убыточная' },
+              cocoa: { expr: `A = ${mat3('2','0','0','3','4','t','7','1','1')}`,    key: '8 − 2t',  vals: { 1: 6, 2: 4, 3: 2 },     role: 'Победная' },
+              tele:  { expr: `A = ${mat3('3','5','−1','0','t','3','0','1','2')}`,   key: '6t − 9',  vals: { 1: -3, 2: 3, 3: 9 },    role: 'Риск (×3)' },
+              candy: { expr: `A = ${mat3('4','1','2','1','0','0','3','1','t')}`,    key: '2 − t',   vals: { 1: 1, 2: 0, 3: -1 },    role: 'Нейтральная' },
+              nuts:  { expr: `A = ${mat3('2','0','0','5','1','t','−1','2','1')}`,   key: '2 − 4t',  vals: { 1: -2, 2: -6, 3: -10 }, role: 'Убыточная' },
+              gum:   { expr: `A = ${mat3('4','1','7','0','0','1','1','t','5')}`,    key: '1 − 4t',  vals: { 1: -3, 2: -7, 3: -11 }, role: 'Убыточная' },
             }
           },
           {
             id: 3,
-            title: 'Раунд 3 · Пределы (Финал)',
-            subtitle: 'Без кубика: предел при n → ∞ и есть множитель',
-            duration: 90,
-            hasDice: false,
+            title: 'Раунд 3 · Пределы',
+            subtitle: 'Вычисли предел и подставь t = 1, 2, 3',
+            duration: 120,
+            hasDice: true,
             items: {
-              gum:   { expr: `aₙ = (1 + ${frac('1','n')})ⁿ`,         key: 'e ≈ 2.7 → ×2.5', mult: 2.5, role: 'Победная' },
-              cocoa: { expr: `aₙ = ${frac('3n² + 5','2n² + 1')}`,    key: '1.5',            mult: 1.5, role: 'Победная' },
-              candy: { expr: `aₙ = ${frac('n² + 7','n² + 1')}`,      key: '1',              mult: 1,   role: 'Нейтральная' },
-              tele:  { expr: `aₙ = ${frac('n² + 50','2n² + 1')}`,    key: '0.5',            mult: 0.5, role: 'Убыточная' },
-              nuts:  { expr: `aₙ = ${frac('3n + 100','n² + 1')}`,    key: '0',              mult: 0,   role: 'Убыточная' },
+              cocoa: { expr: `${lim('x → ∞')}(1 + ${frac('ln(2t + 2)','x')})<sup>x</sup>`,             key: '2t + 2',      vals: { 1: 4, 2: 6, 3: 8 },    role: 'Победная' },
+              tele:  { expr: `${lim('n → ∞')}(√(n² + (10t − 12)n) − n)`,                                key: '5t − 6',      vals: { 1: -1, 2: 4, 3: 9 },   role: 'Риск (×3)' },
+              candy: { expr: `${lim('x → 0')}${frac('sin(2x) − sin(tx)','x')}`,                         key: '2 − t',       vals: { 1: 1, 2: 0, 3: -1 },   role: 'Нейтральная' },
+              nuts:  { expr: `${lim('x → 0')}${frac('ln(1 − tx)','eˣ − 1')}`,                           key: '−t',          vals: { 1: -1, 2: -2, 3: -3 }, role: 'Убыточная' },
+              gum:   { expr: `${lim('x → 0')}(${frac('sin²x − 2x²','x²')})<sup>t</sup> − 1`,            key: '(−1)^t − 1',  vals: { 1: -2, 2: 0, 3: -2 },  role: 'Убыточная' },
             }
           }
         ]
@@ -296,43 +336,90 @@
           {
             id: 1,
             title: 'Раунд 1 · Производные',
-            subtitle: 'Найди P\'(t) при t = 1, 2, 3',
+            subtitle: 'Найди f\'(t) при t = 1, 2, 3',
             duration: 120,
             hasDice: true,
             items: {
-              gum:   { expr: 'P(t) = t² + t + 9',         key: '2t + 1',        vals: { 1: 3, 2: 5, 3: 7 },       role: 'Победная' },
-              nuts:  { expr: 'P(t) = t³ − 3t² + 2t + 4',  key: '3t² − 6t + 2',  vals: { 1: -1, 2: 2, 3: 11 },     role: 'Победная (×3)' },
-              cocoa: { expr: 'P(t) = 2t − 0.5t² + 8',     key: '2 − t',         vals: { 1: 1, 2: 0, 3: -1 },      role: 'Нейтральная' },
-              tele:  { expr: 'P(t) = −t² + 2t + 12',      key: '−2t + 2',       vals: { 1: 0, 2: -2, 3: -4 },     role: 'Убыточная' },
-              candy: { expr: 'P(t) = 4 ln(t) − 4t + 20',  key: `${frac('4','t')} − 4`, vals: { 1: 0, 2: -2, 3: -2.67 }, role: 'Убыточная' },
+              gum:   { expr: 'f(t) = t² + 4t + 1',                                                      key: '2t + 4',            vals: { 1: 6, 2: 8, 3: 10 },       role: 'Победная' },
+              nuts:  { expr: 'f(t) = arctg(t) + t² − 4t',                                               key: `${frac('1','1+t²')}+2t−4`, vals: { 1: -1.5, 2: 0.2, 3: 2.1 }, role: 'Риск' },
+              cocoa: { expr: `f(t) = ${frac('1','4')}t⁴ − 2t³ + ${frac('11','2')}t² − 6t + 7`,          key: '(t−1)(t−2)(t−3)',   vals: { 1: 0, 2: 0, 3: 0 },        role: 'Нейтральная' },
+              tele:  { expr: 'f(t) = −t² + t + 10',                                                     key: '−2t + 1',           vals: { 1: -1, 2: -3, 3: -5 },     role: 'Убыточная' },
+              candy: { expr: 'f(t) = 3 ln(t) − 4t + 5',                                                 key: `${frac('3','t')} − 4`, vals: { 1: -1, 2: -2.5, 3: -3 }, role: 'Убыточная' },
             }
           },
           {
             id: 2,
-            title: 'Раунд 2 · Матрицы 2×2',
-            subtitle: 'Найди определитель (ad − bc) при t = 1, 2, 3',
+            title: 'Раунд 2 · Матрицы',
+            subtitle: 'Найди определитель при t = 1, 2, 3',
             duration: 120,
             hasDice: true,
             items: {
-              candy: { expr: `A = ${mat2('6','t','1','1')}`, key: '6 − t',   vals: { 1: 5, 2: 4, 3: 3 },   role: 'Победная' },
-              gum:   { expr: `A = ${mat2('t','2','2','4')}`, key: '4t − 4',  vals: { 1: 0, 2: 4, 3: 8 },   role: 'Победная (×3)' },
-              tele:  { expr: `A = ${mat2('2','1','t','1')}`, key: '2 − t',   vals: { 1: 1, 2: 0, 3: -1 },  role: 'Нейтральная' },
-              cocoa: { expr: `A = ${mat2('1','t','2','2')}`, key: '2 − 2t',  vals: { 1: 0, 2: -2, 3: -4 }, role: 'Убыточная' },
-              nuts:  { expr: `A = ${mat2('1','t','3','3')}`, key: '3 − 3t',  vals: { 1: 0, 2: -3, 3: -6 }, role: 'Убыточная' },
+              candy: { expr: `A = ${mat3('2','0','0','1','5','t','4','1','1')}`,                        key: '10 − 2t', vals: { 1: 8, 2: 6, 3: 4 },    role: 'Победная' },
+              gum:   { expr: `A = ${mat3('2','7','−3','0','t','2','0','2','3')}`,                       key: '6t − 8',  vals: { 1: -2, 2: 4, 3: 10 },  role: 'Риск (×3)' },
+              tele:  { expr: `A = ${mat3('5','1','2','1','0','0','2','1','t')}`,                        key: '2 − t',   vals: { 1: 1, 2: 0, 3: -1 },   role: 'Нейтральная' },
+              cocoa: { expr: `A=${mat2('1',frac('t','100'),'0','1')}; |A<sup>100</sup>+${mat2('0','0','1','0')}|`, key: '1 − t', vals: { 1: 0, 2: -1, 3: -2 }, role: 'Убыточная' },
+              nuts:  { expr: `A = ${mat3('3','1','5','0','0','1','1','t','2')}`,                        key: '1 − 3t',  vals: { 1: -2, 2: -5, 3: -8 }, role: 'Убыточная' },
             }
           },
           {
             id: 3,
-            title: 'Раунд 3 · Пределы (Финал)',
-            subtitle: 'Без кубика: предел при n → ∞ и есть множитель',
-            duration: 90,
-            hasDice: false,
+            title: 'Раунд 3 · Пределы',
+            subtitle: 'Вычисли предел и подставь t = 1, 2, 3',
+            duration: 120,
+            hasDice: true,
             items: {
-              tele:  { expr: `aₙ = ${frac('5n² + 2','2n² − 1')}`,    key: '2.5', mult: 2.5, role: 'Победная' },
-              candy: { expr: `aₙ = ${frac('4n² + 1','2n² + 3')}`,    key: '2',   mult: 2,   role: 'Победная' },
-              nuts:  { expr: `aₙ = ${frac('2n² + 9','2n² + 1')}`,    key: '1',   mult: 1,   role: 'Нейтральная' },
-              cocoa: { expr: `aₙ = ${frac('n² + 80','2n² + 5')}`,    key: '0.5', mult: 0.5, role: 'Убыточная' },
-              gum:   { expr: `aₙ = ${frac('5 sin(n)','n')}`,         key: '0',   mult: 0,   role: 'Убыточная' },
+              tele:  { expr: `${lim('x → ∞')}(1 + ${frac('ln(3t)','x')})<sup>x</sup>`,                  key: '3t',      vals: { 1: 3, 2: 6, 3: 9 },         role: 'Победная' },
+              candy: { expr: `${lim('x → 0')}${frac('tg(4tx) − 5x','x')}`,                              key: '4t − 5',  vals: { 1: -1, 2: 3, 3: 7 },        role: 'Риск (×2)' },
+              nuts:  { expr: `${lim('x → 2')}${frac('x² − (2 + t)x + 2t','x − 2')}`,                    key: '2 − t',   vals: { 1: 1, 2: 0, 3: -1 },        role: 'Нейтральная' },
+              cocoa: { expr: `${lim('x → 2')}${frac('x² − 5x + 6','x² − 4')}`,                          key: '−0.25',   vals: { 1: -0.25, 2: -0.25, 3: -0.25 }, role: 'Убыточная' },
+              gum:   { expr: `${lim('x → 0')}${frac('ln(1 − 2tx)','x')}`,                               key: '−2t',     vals: { 1: -2, 2: -4, 3: -6 },      role: 'Убыточная' },
+            }
+          }
+        ]
+      },
+      {
+        name: 'Пак 3',
+        rounds: [
+          {
+            id: 1,
+            title: 'Раунд 1 · Производные',
+            subtitle: 'Найди f\'(t) при t = 1, 2, 3',
+            duration: 120,
+            hasDice: true,
+            items: {
+              nuts:  { expr: 'f(t) = t² + 3t + 7',                                                      key: '2t + 3',         vals: { 1: 5, 2: 7, 3: 9 },        role: 'Победная' },
+              gum:   { expr: 'f(t) = t³ − 3t² + 2t + 4',                                                key: '3t² − 6t + 2',   vals: { 1: -1, 2: 2, 3: 11 },      role: 'Риск (×3)' },
+              tele:  { expr: 'f(t) = 2t − 0.5t² + 9',                                                   key: '2 − t',          vals: { 1: 1, 2: 0, 3: -1 },       role: 'Нейтральная' },
+              candy: { expr: 'f(t) = −t² + t + 8',                                                      key: '−2t + 1',        vals: { 1: -1, 2: -3, 3: -5 },     role: 'Убыточная' },
+              cocoa: { expr: `f(t) = ${frac('8','t + 1')}`,                                             key: `−${frac('8','(t+1)²')}`, vals: { 1: -2, 2: -0.89, 3: -0.5 }, role: 'Убыточная' },
+            }
+          },
+          {
+            id: 2,
+            title: 'Раунд 2 · Матрицы 3×3',
+            subtitle: 'Найди определитель det(A) при t = 1, 2, 3',
+            duration: 120,
+            hasDice: true,
+            items: {
+              tele:  { expr: `A = ${mat3('1','0','0','4','7','t','2','1','1')}`,                        key: '7 − t',    vals: { 1: 6, 2: 5, 3: 4 },    role: 'Победная' },
+              cocoa: { expr: `A = ${mat3('3','2','1','0','t','2','0','2','3')}`,                        key: '9t − 12',  vals: { 1: -3, 2: 6, 3: 15 },  role: 'Риск (×3)' },
+              nuts:  { expr: `A = ${mat3('3','1','2','1','0','0','4','1','t')}`,                        key: '2 − t',    vals: { 1: 1, 2: 0, 3: -1 },   role: 'Нейтральная' },
+              gum:   { expr: `A = ${mat3('1','0','0','2','1','t','5','3','1')}`,                        key: '1 − 3t',   vals: { 1: -2, 2: -5, 3: -8 }, role: 'Убыточная' },
+              candy: { expr: `A = ${mat3('2','1','6','0','0','1','2','t','3')}`,                        key: '2 − 2t',   vals: { 1: 0, 2: -2, 3: -4 },  role: 'Убыточная' },
+            }
+          },
+          {
+            id: 3,
+            title: 'Раунд 3 · Пределы',
+            subtitle: 'Вычисли предел и подставь t = 1, 2, 3',
+            duration: 120,
+            hasDice: true,
+            items: {
+              candy: { expr: `${lim('x → 0')}${frac('sin((2t + 2)x)','x')}`,                            key: '2t + 2',  vals: { 1: 4, 2: 6, 3: 8 },    role: 'Победная' },
+              cocoa: { expr: `${lim('x → ∞')}${frac('(4t − 5)x² + 9','x² + 1')}`,                       key: '4t − 5',  vals: { 1: -1, 2: 3, 3: 7 },   role: 'Риск (×2)' },
+              gum:   { expr: `${lim('x → 0')}${frac('e<sup>(2−t)x</sup> − 1','x')}`,                    key: '2 − t',   vals: { 1: 1, 2: 0, 3: -1 },   role: 'Нейтральная' },
+              tele:  { expr: `${lim('n → ∞')}(${frac('n⁵ + 100','2ⁿ')} − t)`,                           key: '−t',      vals: { 1: -1, 2: -2, 3: -3 }, role: 'Убыточная' },
+              nuts:  { expr: `${lim('n → ∞')}(√(n² − 2tn) − n)`,                                        key: '−t',      vals: { 1: -1, 2: -2, 3: -3 }, role: 'Убыточная' },
             }
           }
         ]
@@ -517,7 +604,7 @@
       return 'bg-rose-500/15 text-rose-400 border-rose-500/40';
     }
 
-    function getCurrentPack() { return PACKS[state.packIdx]; }
+    function getCurrentPack() { return PACKS[state.packIdx % PACKS.length]; }
     function getRoundMult(round, compId, paramVal) {
       const item = round.items[compId];
       return round.hasDice ? scoreToMult(item.vals[paramVal]) : item.mult;
@@ -1274,7 +1361,7 @@
             ` : `
               <button id="btnPlayAgain" type="button" class="px-5 py-2.5 rounded-lg font-bold text-sm bg-amber-400 hover:bg-amber-300 text-zinc-950">Сыграть ещё раз</button>
               <button id="btnSwitchPackAndPlay" type="button" class="px-4 py-2.5 rounded-lg font-semibold text-sm bg-zinc-800 hover:bg-zinc-700 text-zinc-200">
-                Попробовать ${PACKS[1 - state.packIdx].name}
+                Попробовать ${PACKS[(state.packIdx + 1) % PACKS.length].name}
               </button>
             `}
           </div>
@@ -1286,7 +1373,7 @@
       if (b2) b2.addEventListener('click', leaveOnlineRoom);
       const b3 = document.getElementById('btnSwitchPackAndPlay');
       if (b3) b3.addEventListener('click', () => {
-        state.packIdx = 1 - state.packIdx;
+        state.packIdx = (state.packIdx + 1) % PACKS.length;
         updatePackButton();
         resetPlayerGame();
       });
@@ -1534,28 +1621,34 @@
             </div>
           ` : ''}
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            ${COMPANIES.map(comp => {
+          <div class="flex flex-wrap justify-center gap-4">
+            ${COMPANIES.map((comp, idx) => {
               const item = round.items[comp.id];
+              const ui = COMPANY_UI[comp.id];
               const showMult = h.revealAnswers && (!round.hasDice || h.paramVal !== null);
               const mult = showMult ? getRoundMult(round, comp.id, h.paramVal) : null;
               const val = (showMult && round.hasDice) ? item.vals[h.paramVal] : null;
               return `
-                <div class="surface rounded-xl p-4 flex flex-col justify-between">
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <div>
-                      <div class="font-bold text-white text-base">${comp.name}</div>
-                      <div class="text-xs text-zinc-500">${comp.dept}</div>
+                <div class="w-full md:w-[calc(50%-8px)] lg:w-[calc(33.333%-11px)] surface rounded-2xl p-4 flex flex-col justify-between min-h-[196px]">
+                  <div class="flex items-center justify-between gap-2.5 mb-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-9 h-9 rounded-full ${ui.bg} text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <i data-lucide="${ui.icon}" class="w-4 h-4"></i>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="font-bold text-white text-sm sm:text-base truncate">${idx + 1}) ${comp.name}</div>
+                        <div class="text-[11px] text-zinc-500 truncate">${comp.dept}</div>
+                      </div>
                     </div>
-                    ${showMult ? `<span class="px-2.5 py-0.5 rounded-lg border text-lg font-black ${multBadgeClass(mult)}">×${mult}</span>` : ''}
+                    ${showMult ? `<span class="px-2.5 py-0.5 rounded-xl border text-base font-black shrink-0 ${multBadgeClass(mult)}">×${mult}</span>` : ''}
                   </div>
-                  <div class="bg-zinc-950 border border-zinc-800/90 rounded-lg px-3 py-5 text-center math-expr text-2xl sm:text-3xl text-zinc-100 min-h-[88px] flex items-center justify-center">
-                    ${item.expr}
+                  <div class="bg-black/75 border border-white/[0.06] rounded-xl px-3 py-4 text-center math-expr text-xl xl:text-2xl text-white min-h-[106px] flex items-center justify-center overflow-x-auto">
+                    <div class="inline-flex items-center justify-center flex-wrap gap-y-1">${item.expr}</div>
                   </div>
                   ${h.revealAnswers ? `
-                    <div class="mt-2.5 pt-2 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">
-                      <span>${item.key}${round.hasDice && h.paramVal ? ` = <strong class="text-white">${val}</strong>` : ''}</span>
-                      <span class="text-amber-400/90">${item.role}</span>
+                    <div class="mt-3 pt-2.5 border-t border-white/[0.07] flex items-center justify-between gap-2 text-xs text-zinc-400">
+                      <span class="truncate">${item.key}${round.hasDice && h.paramVal ? ` = <strong class="text-white">${val}</strong>` : ''}</span>
+                      <span class="text-amber-400 font-semibold shrink-0">${item.role}</span>
                     </div>
                   ` : ''}
                 </div>
@@ -1629,9 +1722,19 @@
               </button>
             `).join('')}
           </div>
-          <button id="btnToggleLimitTwo" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border ${h.limitTwo ? 'bg-amber-400/15 border-amber-400/40 text-amber-300' : 'bg-zinc-900 border-zinc-800 text-zinc-400'}">
-            Лимит 2 комп.: ${h.limitTwo ? 'ВКЛ' : 'ВЫКЛ'}
-          </button>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="inline-flex rounded-full bg-[#161618] p-0.5 border border-white/[0.08]">
+              ${PACKS.map((pk, idx) => `
+                <button type="button" data-host-pack="${idx}"
+                  class="px-2.5 py-1 rounded-full text-xs font-semibold transition ${state.packIdx === idx ? 'bg-sky-500 text-white' : 'text-zinc-400 hover:text-white'}">
+                  ${pk.name}
+                </button>
+              `).join('')}
+            </div>
+            <button id="btnToggleLimitTwo" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium border ${h.limitTwo ? 'bg-amber-400/15 border-amber-400/40 text-amber-300' : 'bg-[#161618] border-white/[0.08] text-zinc-400'}">
+              Лимит 2 комп.: ${h.limitTwo ? 'ВКЛ' : 'ВЫКЛ'}
+            </button>
+          </div>
         </div>
         ${body}
       `;
@@ -1663,6 +1766,17 @@
         state.player.limitTwo = h.limitTwo;
         hostPushState();
         renderHost();
+      });
+
+      document.querySelectorAll('[data-host-pack]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.packIdx = Number(btn.dataset.hostPack) || 0;
+          updatePackButton();
+          state.host.diceFace = null; state.host.paramVal = null; state.host.revealAnswers = false;
+          hostPushState();
+          renderHost();
+          showToast(PACKS[state.packIdx].name, 'amber');
+        });
       });
 
       document.querySelectorAll('[data-host-tab]').forEach(btn => {
@@ -1802,7 +1916,7 @@
       clearTimer(); state.player.timerRunning = false; state.mode = 'host'; updateModeUI();
     });
     document.getElementById('btnTogglePack').addEventListener('click', () => {
-      state.packIdx = 1 - state.packIdx; updatePackButton();
+      state.packIdx = (state.packIdx + 1) % PACKS.length; updatePackButton();
       resetPlayerGame();
       state.host.diceFace = null; state.host.paramVal = null; state.host.revealAnswers = false;
       hostPushState();
