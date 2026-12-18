@@ -736,6 +736,7 @@
       p.roomSnapshot = room;
       state.packIdx = room.packIdx || 0;
       p.limitTwo = !!room.limitTwo;
+      updatePackButton();
 
       if (room.screen !== prevScreen && (room.screen === 'r1' || room.screen === 'r2' || room.screen === 'r3')) {
         p.roundIdx = room.roundIdx;
@@ -1916,6 +1917,10 @@
       clearTimer(); state.player.timerRunning = false; state.mode = 'host'; updateModeUI();
     });
     document.getElementById('btnTogglePack').addEventListener('click', () => {
+      if (state.mode === 'player' && state.player.joinedOnline) {
+        showToast('Пак выбирает ведущий', 'amber');
+        return;
+      }
       state.packIdx = (state.packIdx + 1) % PACKS.length; updatePackButton();
       resetPlayerGame();
       state.host.diceFace = null; state.host.paramVal = null; state.host.revealAnswers = false;
